@@ -20,6 +20,9 @@
 <meta name="theme-color" content="#0b3d91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/locate.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "serviceType": "Vehicle recovery and repatriation from France to the UK", "provider": {"@type": "Organization", "name": "Faster Recovery – France to UK", "url": "https://www.brokendowninfrance.co.uk/", "telephone": "+44 20 3807 9476"}, "areaServed": [{"@type": "Country", "name": "France"}, {"@type": "Country", "name": "United Kingdom"}], "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": "+44 20 3807 9476", "contactType": "customer service", "availableLanguage": "English", "hoursAvailable": "Mo-Su 00:00-23:59"}}, "url": "https://www.brokendowninfrance.co.uk/how-it-works/"}</script>
@@ -28,13 +31,24 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="/"><strong>Faster Recovery</strong> <span>France to UK</span></a>
-  <a class="toptel" href="tel:+442038079476">+44 20 3807 9476</a>
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="Faster Recovery home">
+      <svg class="mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M4 4h32v22c0 8-7 13-16 16C11 39 4 34 4 26z" fill="#1d4f9c" stroke="#fff" stroke-width="2.5"/><path d="M12 25h16M20 15v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="logo-txt"><strong>Faster Recovery</strong><span>France to UK recovery</span></span>
+    </a>
+    <a class="toptel" href="tel:+442038079476"><span class="toptel-l">Call 24/7</span> <span class="toptel-n">+44 20 3807 9476</span></a>
+  </div>
+  <nav class="nav" aria-label="Main"><div class="wrap"><a href="/">Home</a><a href="/price-guide/">Prices</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/no-european-breakdown-cover/">No cover?</a><a href="/faq/">FAQ</a></div></nav>
 </header>
-<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/price-guide/">Prices</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/no-european-breakdown-cover/">No cover?</a><a href="/faq/">FAQ</a></nav>
 <main id="main">
-<p class="crumbs"><a href="/">Home</a> › How it works</p>
-<h1>How France to UK recovery works</h1>
+<section class="sign">
+  <div class="wrap"><div class="sign-panel">
+    <p class="crumbs"><a href="/">Home</a> › How it works</p>
+    <h1>How France to UK recovery works</h1>
+    
+  </div></div>
+</section>
+<div class="wrap content">
 <p>Four steps, one team, one fixed price.</p>
 <ol class="steps">
   <li><strong>Call or WhatsApp us.</strong> A team member takes your location, your vehicle details and how many people are with you.</li>
@@ -43,7 +57,7 @@
   <li><strong>Your vehicle comes home.</strong> We bring it across the Channel and deliver it to your door, with updates by phone or WhatsApp.</li>
 </ol>
 <div class="cta big">
-  <a class="btn call" href="tel:+442038079476">Call us 24/7 (UK number)</a>
+  <a class="btn call" href="tel:+442038079476">Call us 24/7</a>
   <a class="btn wa" href="https://wa.me/447988974609?text=Hi%2C%20I%27ve%20broken%20down%20in%20France.%20Vehicle%3A%20...%20Location%3A%20...%20People%20with%20me%3A%20...%20UK%20postcode%3A%20...">WhatsApp us</a>
   <button class="btn loc" type="button" data-wa="447988974609">Send my location on WhatsApp</button>
 </div>
@@ -71,12 +85,21 @@
 <h2>How long it takes</h2>
 <p>Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timeline when you book. Check <a href="/price-guide/">what it costs</a> or read the <a href="/faq/">common questions</a>.</p>
 <p class="updated">Last updated December 2026</p>
+</div>
 </main>
 <footer>
-  <p><strong>Broken down somewhere in France?</strong></p>
-  <ul class="where"><li><a href="/broken-down-calais-dunkirk/">Calais & Dunkirk</a></li><li><a href="/broken-down-paris/">Paris</a></li><li><a href="/broken-down-french-motorway/">On a French motorway</a></li><li><a href="/motorhome-caravan-recovery-france/">Motorhome or caravan</a></li></ul>
-  <p>English-speaking team, 24 hours a day, 7 days a week · <a href="tel:+442038079476">+44 20 3807 9476</a></p>
-  <p class="small">© 2026 Faster Recovery. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
+  <div class="wrap foot">
+    <div>
+      <p class="foot-h">Broken down somewhere in France?</p>
+      <ul class="where"><li><a href="/broken-down-calais-dunkirk/">Calais & Dunkirk</a></li><li><a href="/broken-down-paris/">Paris</a></li><li><a href="/broken-down-french-motorway/">On a French motorway</a></li><li><a href="/motorhome-caravan-recovery-france/">Motorhome or caravan</a></li></ul>
+    </div>
+    <div>
+      <p class="foot-h">Call us, day or night</p>
+      <p><a class="foot-tel" href="tel:+442038079476">+44 20 3807 9476</a></p>
+      <p>English-speaking team, 24 hours a day, 7 days a week.</p>
+    </div>
+  </div>
+  <p class="wrap small">© 2026 Faster Recovery. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
 <div class="sticky">
   <a class="btn call" href="tel:+442038079476">Call 24/7</a>

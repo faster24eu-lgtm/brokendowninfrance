@@ -64,13 +64,13 @@ def wa():
 def cta(big=True):
     cls = "cta big" if big else "cta"
     return f'''<div class="{cls}">
-  <a class="btn call" href="tel:{PHONE_TEL}">Call us 24/7 (UK number)</a>
+  <a class="btn call" href="tel:{PHONE_TEL}">Call us 24/7</a>
   <a class="btn wa" href="{wa()}">WhatsApp us</a>
   <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
 </div>'''
 
 
-def page(path, title, description, h1, body, crumb=None, extra_schema=None, index=True):
+def page(path, title, description, h1, body, crumb=None, extra_schema=None, index=True, lead=""):
     # SEO guardrails: Google shows ~60 chars of title, ~155 of description.
     if len(title) > 60:
         PROBLEMS.append(f"{path}: title {len(title)} chars")
@@ -119,27 +119,50 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 <meta name="theme-color" content="#0b3d91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/locate.js" defer></script>
 {ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="/"><strong>{BRAND}</strong> <span>{BRAND_LINE}</span></a>
-  <a class="toptel" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
+  <div class="wrap top-in">
+    <a class="logo" href="/" aria-label="{BRAND} home">
+      <svg class="mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M4 4h32v22c0 8-7 13-16 16C11 39 4 34 4 26z" fill="#1d4f9c" stroke="#fff" stroke-width="2.5"/><path d="M12 25h16M20 15v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="logo-txt"><strong>{BRAND}</strong><span>France to UK recovery</span></span>
+    </a>
+    <a class="toptel" href="tel:{PHONE_TEL}"><span class="toptel-l">Call 24/7</span> <span class="toptel-n">{PHONE_DISPLAY}</span></a>
+  </div>
+  <nav class="nav" aria-label="Main"><div class="wrap">{nav}</div></nav>
 </header>
-<nav class="nav" aria-label="Main">{nav}</nav>
 <main id="main">
-{crumbs_html}
-<h1>{h1}</h1>
+<section class="sign{' sign-home' if path == '/' else ''}">
+  <div class="wrap"><div class="sign-panel">
+    {crumbs_html}
+    <h1>{h1}</h1>
+    {lead}
+  </div></div>
+</section>
+<div class="wrap content">
 {body}
 <p class="updated">Last updated {UPDATED}</p>
+</div>
 </main>
 <footer>
-  <p><strong>Broken down somewhere in France?</strong></p>
-  <ul class="where">{where}</ul>
-  <p>English-speaking team, 24 hours a day, 7 days a week · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
-  <p class="small">© {TODAY.year} {BRAND}. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
+  <div class="wrap foot">
+    <div>
+      <p class="foot-h">Broken down somewhere in France?</p>
+      <ul class="where">{where}</ul>
+    </div>
+    <div>
+      <p class="foot-h">Call us, day or night</p>
+      <p><a class="foot-tel" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
+      <p>English-speaking team, 24 hours a day, 7 days a week.</p>
+    </div>
+  </div>
+  <p class="wrap small">© {TODAY.year} {BRAND}. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
 <div class="sticky">
   <a class="btn call" href="tel:{PHONE_TEL}">Call 24/7</a>
@@ -200,13 +223,12 @@ def build():
         "Broken Down in France? Recovery Home to the UK, 24/7",
         "Broken down in France? We send a local truck and brings you and your car home. Ferry, tolls and paperwork included. One fixed price. Call 24/7.",
         "Broken down in France? We'll get you and your car home.",
-        f'''<ul class="proof">
-  <li>A local recovery truck sent to you in France</li>
-  <li>Ferry, tolls and paperwork included</li>
-  <li>One fixed price, agreed before we start</li>
+        f'''<ul class="trust">
+  <li><strong>24/7</strong><span>English-speaking team on a UK number</span></li>
+  <li><strong>Fixed price</strong><span>Agreed before anything moves</span></li>
+  <li><strong>All-in</strong><span>Ferry, tolls and paperwork included</span></li>
+  <li><strong>To your door</strong><span>Delivered to your home or garage</span></li>
 </ul>
-{price_line}
-{cta()}
 <section>
 <h2>How France to UK recovery works</h2>
 {STEPS}
@@ -240,6 +262,15 @@ def build():
 <p>We bring home cars, vans, motorbikes, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, whether they broke down, were in an accident or are stuck in a French garage. Send us photos on WhatsApp and we'll send the right truck.</p>
 </section>
 {cta(False)}''',
+        lead=f'''<nav class="dest" aria-label="Where are you?">
+  <a href="/broken-down-calais-dunkirk/"><span class="shield">A16</span>Calais &amp; Dunkirk</a>
+  <a href="/broken-down-paris/"><span class="shield">A1</span>Paris</a>
+  <a href="/broken-down-french-motorway/"><span class="shield">A</span>On a motorway</a>
+  <a href="/motorhome-caravan-recovery-france/"><span class="shield sq">MH</span>Motorhome or caravan</a>
+</nav>
+<p class="sign-sub">A local truck comes to you in France. We bring you and your vehicle home across the Channel for one fixed price.</p>
+{price_line}
+{cta()}''',
     )
 
     # ================================================================ Price guide
