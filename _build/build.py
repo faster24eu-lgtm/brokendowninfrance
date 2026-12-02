@@ -293,12 +293,12 @@ def build():
 </section>''',
         extra_schema=[home_faq_schema],
         lead=f'''<p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
-<nav class="dest" aria-label="Where are you?">
-  <a href="/broken-down-calais-dunkirk/"><span class="shield">A16</span>Calais &amp; Dunkirk</a>
-  <a href="/broken-down-paris/"><span class="shield">A1</span>Paris</a>
-  <a href="/broken-down-french-motorway/"><span class="shield">A</span>On a motorway</a>
-  <a href="/motorhome-caravan-recovery-france/"><span class="shield sq">MH</span>Motorhome or caravan</a>
-</nav>
+<ul class="dest">
+  <li><span class="shield">24h</span>Same-day pickup anywhere in France</li>
+  <li><span class="shield">£</span>One fixed price, ferry and tolls included</li>
+  <li><span class="shield">UK</span>Delivered to your door in the UK</li>
+  <li><span class="shield sq">MH</span>Cars, vans, motorhomes and caravans</li>
+</ul>
 <p class="sign-sub">A local truck comes to you in France. We bring you and your vehicle home across the Channel for one fixed price.</p>
 {price_line}
 {hero_cta}''',

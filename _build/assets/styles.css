@@ -119,7 +119,7 @@ footer .small{color:rgba(255,255,255,.75)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Direction-sign panel on the home hero */
-.dest{display:flex;flex-direction:column;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85);margin:18px 0 8px}
+.dest{list-style:none;padding:0;display:flex;flex-direction:column;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85);margin:18px 0 8px}
 .dest a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:"Barlow Condensed",Arial,sans-serif;font-size:22px;font-weight:600;padding:9px 0}
 .dest a+a{border-top:1px solid rgba(255,255,255,.35)}
 .dest a:hover{text-decoration:underline}
@@ -157,3 +157,5 @@ footer .small{color:rgba(255,255,255,.75)}
 @media(max-width:759px){.sign-home .safety{order:-1}}
 @media(min-width:760px){.sign-home .safety{grid-column:1 / -1;grid-row:1;margin-bottom:14px}.sign-home .dest{grid-row:2 / span 5}}
 .hero-cta .btn{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dest li{display:flex;align-items:center;gap:12px;color:#fff;font-family:"Barlow Condensed",Arial,sans-serif;font-size:22px;font-weight:600;padding:9px 0;max-width:none;line-height:1.2}
+.dest li+li{border-top:1px solid rgba(255,255,255,.35)}
