@@ -220,10 +220,26 @@ def build():
 
     # ================================================================ Home
     price_line = f'<p class="price">Fixed prices from <strong>£{min(PRICES.values())}</strong>, all-in.</p>' if PRICES else ""
+    hero_cta = f'''<div class="cta hero-cta">
+  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
+  <a class="btn wa" href="{wa()}">WhatsApp us</a>
+  <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
+</div>
+<ul class="reassure">
+  <li>We answer in English, day and night</li>
+  <li>You get one fixed price for the whole trip home</li>
+  <li>Nothing is booked until you say yes</li>
+</ul>'''
+    home_faq_html, home_faq_schema = faq_block([
+        ("How quickly can you collect my vehicle?", "We arrange a local recovery truck as soon as you book. Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timing when you book."),
+        ("How much will it cost?", "One fixed price for the whole job: collection in France, the Channel crossing, tolls, paperwork and delivery to your UK address. You get it on the phone before anything is booked."),
+        ("I have European breakdown cover. Can I still use you?", "Yes. If you'd rather not wait for your insurer, we bring the vehicle home now and give you an itemised invoice to claim back what your policy covers."),
+        ("Can you bring us home as well?", "Yes. Tell us how many people are with you and we'll plan the trip home for everyone."),
+    ])
     page(
         "/",
         "Broken Down in France? Recovery Home to the UK, 24/7",
-        "Broken down in France? We send a local truck and brings you and your car home. Ferry, tolls and paperwork included. One fixed price. Call 24/7.",
+        "Broken down in France? We send a local truck and bring you and your car home. Ferry, tolls and paperwork included. One fixed price. Call 24/7.",
         "Broken down in France? We'll get you and your car home.",
         f'''<ul class="trust">
   <li><strong>24/7</strong><span>English-speaking team on a UK number</span></li>
@@ -236,10 +252,20 @@ def build():
 {STEPS}
 <p>More detail: <a href="/how-it-works/">how our France to UK recovery works</a>.</p>
 </section>
-<section class="box">
-<h2>No European breakdown cover?</h2>
-<p>You don't need it. We work directly for you, so there's no claim to wait on. If you do have cover, we give you the paperwork to claim the cost back.</p>
-<p><a href="/no-european-breakdown-cover/">Broken down in France without cover: what to do</a></p>
+<section>
+<h2>Call us, or wait for your insurer?</h2>
+<p>If you have European breakdown cover, your insurer may bring the car home. Here's how that compares.</p>
+<table class="compare">
+<thead><tr><th></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
+<tbody>
+<tr><td>When it moves</td><td>Once the claim is approved; it can take weeks</td><td>As soon as you book</td></tr>
+<tr><td>European cover needed?</td><td>Yes</td><td>No</td></tr>
+<tr><td>Repair in France first?</td><td>They may repair it locally instead</td><td>No, it comes straight home</td></tr>
+<tr><td>Where it goes</td><td>Set by your policy</td><td>Your home or a garage you choose</td></tr>
+<tr><td>Price</td><td>Covered up to your policy limits</td><td>One fixed price, agreed upfront</td></tr>
+</tbody>
+</table>
+<p>Covered and still in a hurry? We give you the paperwork to claim back what your policy pays. <a href="/no-european-breakdown-cover/">No European cover? Read this</a>.</p>
 </section>
 <section>
 <h2>What our fixed price includes</h2>
@@ -252,19 +278,22 @@ def build():
 <p><a href="/broken-down-french-motorway/">What to do after a breakdown on a French motorway</a></p>
 </section>
 <section>
-<h2>Where in France are you?</h2>
-<p>We arrange recovery anywhere in mainland France, from the Channel ports to the Alps and the Mediterranean.</p>
-<ul class="regions">
-  <li><a href="/broken-down-calais-dunkirk/">Broken down near Calais or Dunkirk</a></li>
-  <li><a href="/broken-down-paris/">Broken down in Paris</a></li>
-</ul>
+<h2>Cars, vans, motorhomes and caravans</h2>
+<p>We bring home cars, vans, motorbikes, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, whether they broke down, were in an accident or are stuck in a French garage, anywhere in mainland France. Send us photos on WhatsApp and we'll send the right truck.</p>
 </section>
 <section>
-<h2>Cars, vans, motorhomes and caravans</h2>
-<p>We bring home cars, vans, motorbikes, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, whether they broke down, were in an accident or are stuck in a French garage. Send us photos on WhatsApp and we'll send the right truck.</p>
+<h2>Questions people ask before they call</h2>
+{home_faq_html}
+<p>More answers in the <a href="/faq/">full FAQ</a>.</p>
 </section>
-{cta(False)}''',
-        lead=f'''<nav class="dest" aria-label="Where are you?">
+<section class="endcall">
+<p class="endcall-h">Stuck right now?</p>
+<p>Call or WhatsApp us. We answer day and night, in English.</p>
+{hero_cta}
+</section>''',
+        extra_schema=[home_faq_schema],
+        lead=f'''<p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
+<nav class="dest" aria-label="Where are you?">
   <a href="/broken-down-calais-dunkirk/"><span class="shield">A16</span>Calais &amp; Dunkirk</a>
   <a href="/broken-down-paris/"><span class="shield">A1</span>Paris</a>
   <a href="/broken-down-french-motorway/"><span class="shield">A</span>On a motorway</a>
@@ -272,7 +301,7 @@ def build():
 </nav>
 <p class="sign-sub">A local truck comes to you in France. We bring you and your vehicle home across the Channel for one fixed price.</p>
 {price_line}
-{cta()}''',
+{hero_cta}''',
     )
 
     # ================================================================ Price guide
