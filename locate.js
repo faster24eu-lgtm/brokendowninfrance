@@ -1,3 +1,19 @@
+// Google Ads conversions: count taps on call and WhatsApp buttons.
+(function () {
+  var CALL = "AW-18517785509/lKHgCKe72MMdEKX3-_1E";
+  var WA = "AW-18517785509/XPIsCKq72MMdEKX3-_1E";
+  function track(label) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: label, transport_type: "beacon" });
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="tel:"], a[href*="wa.me/"], .btn.loc');
+    if (!a) return;
+    if (a.matches('a[href^="tel:"]')) track(CALL); else track(WA);
+  }, true);
+})();
+
 // "Send my location on WhatsApp": gets the phone's GPS position and opens
 // WhatsApp with a Google Maps pin already in the message. Falls back to a
 // plain WhatsApp message if location is blocked or unavailable.

@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+/styles.css
+  Cache-Control: public, max-age=604800
+/locate.js
+  Cache-Control: public, max-age=604800
+/og.png
+  Cache-Control: public, max-age=2592000
