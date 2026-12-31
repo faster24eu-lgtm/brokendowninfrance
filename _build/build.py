@@ -13,10 +13,10 @@ from datetime import date
 DOMAIN = "brokendowninfrance.co.uk"
 BRAND = "Faster Recovery"
 BRAND_LINE = "France to UK"
-PHONE_DISPLAY = "+44 20 3807 9476"
-PHONE_TEL = "+442038079476"
-WHATSAPP = "447988974609"            # WhatsApp line (UK mobile)
-WHATSAPP_DISPLAY = "+44 7988 974609"
+PHONE_DISPLAY = "+33 7 59 08 70 53"
+PHONE_TEL = "+33759087053"
+WHATSAPP = "33759087053"            # WhatsApp line (French mobile)
+WHATSAPP_DISPLAY = "+33 7 59 08 70 53"
 WA_TEXT = "Hi, I've broken down in France. Vehicle: ... Location: ... People with me: ... UK postcode: ..."
 # Leave PRICES empty until real route costs are known, e.g.
 # {"Calais / Dunkirk": 450, "Paris area": 650}
@@ -242,7 +242,7 @@ def build():
         "Broken down in France? We send a local truck and bring you and your car home. Ferry, tolls and paperwork included. One fixed price. Call 24/7.",
         "Broken down in France? We'll get you and your car home.",
         f'''<ul class="trust">
-  <li><strong>24/7</strong><span>English-speaking team on a UK number</span></li>
+  <li><strong>24/7</strong><span>English-speaking team, day and night</span></li>
   <li><strong>Fixed price</strong><span>Agreed before anything moves</span></li>
   <li><strong>All-in</strong><span>Ferry, tolls and paperwork included</span></li>
   <li><strong>To your door</strong><span>Delivered to your home or garage</span></li>
