@@ -1,10 +1,11 @@
-/* Faster Recovery: France to UK. Look built on French autoroute signage:
-   motorway-sign blue panels with white lettering, and SOS-phone orange for the one action that matters (calling). */
+/* Faster Recovery: France to UK. A French motorway at night: blue road signs with white lettering,
+   red motorway numbers, and recovery-truck amber for the one action that matters (calling). */
 :root{
   --sign:#1d4f9c;      /* French motorway sign blue */
   --sign-deep:#163d7a;
-  --sos:#e8590c;       /* orange of the French roadside SOS phones: call buttons only */
-  --sos-deep:#c94a07;
+  --sos:#ffc20e;       /* recovery-truck amber: call buttons and small accents, always with dark text */
+  --sos-deep:#ffd451;
+  --night:#0e1626;
   --wa:#1f8a4c;        /* WhatsApp green */
   --ink:#1c2433;
   --road:#eef1f5;      /* pale tarmac grey */
@@ -225,3 +226,57 @@ footer .small{color:rgba(255,255,255,.75)}
 .mw .btn{flex:1 1 0;padding:14px 6px;font-size:17px}
 @media(max-width:759px){.mw-tab{display:none}.sticky .btn{padding:13px 4px;font-size:16px}}
 @media(max-width:1180px){.mw-tab{padding:10px 4px;font-size:15px}}
+
+/* ---- Night motorway theme ---- */
+a:focus-visible,button:focus-visible,.q summary:focus-visible{outline:3px solid var(--sos);outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+.top{background:var(--night);border-bottom:0;color:#fff}
+.logo{color:#fff}.logo-txt span{color:rgba(255,255,255,.72)}
+.toptel,.btn.call,.toptel:hover,.btn.call:hover{color:var(--night)}
+.toptel,.btn.call{font-weight:700}
+.toptel-l,.btn-l{opacity:1}
+.nav{background:#18233a;border-top:0}
+.nav a{color:#fff}
+.nav a[aria-current]{color:var(--sos);box-shadow:inset 0 -3px 0 var(--sos)}
+.sign{position:relative;background:var(--night) url(/road.svg) center bottom/cover no-repeat;border-bottom:8px solid var(--sos)}
+.sign:not(.sign-home){padding:34px 0 46px}
+.sign:not(.sign-home) .sign-panel{display:inline-block;min-width:min(100%,520px);box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff,0 14px 34px rgba(0,0,0,.45)}
+.sign-home{padding:30px 0 40px}
+.sign-home:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,38,.9),rgba(14,22,38,.55) 55%,rgba(14,22,38,0))}
+.sign-home .wrap{position:relative}
+.sign-home .sign-panel{background:none;box-shadow:none;border-radius:0;padding:0}
+.sign-home h1{max-width:15ch;font-size:46px;line-height:1.02;margin:12px 0 10px}
+.kick{justify-self:start;align-self:flex-start;margin:0;background:var(--sos);color:var(--night);font-weight:700;font-size:16px;padding:5px 12px;border-radius:4px}
+.sign-home .btn.loc{background:rgba(14,22,38,.55)}
+.gantry{position:relative;background:var(--sign);border-radius:12px;padding:18px 24px 14px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff,0 18px 40px rgba(0,0,0,.5)}
+.gantry-h{font-family:"Barlow Condensed",Arial,sans-serif;font-size:32px;font-weight:700;line-height:1.1;margin:2px 0 8px}
+.gantry .dest,.sign-home .gantry .dest{border:0;margin:0}
+.gantry .dest li{font-size:24px;border-top:1px solid rgba(255,255,255,.4)}
+.gantry .shield{min-width:56px}
+@media(max-width:759px){.sign-home .gantry{order:10;margin-top:20px}.sign-home .kick{order:-2;margin-bottom:12px}}
+@media(min-width:760px){
+  .sign-home{padding:56px 0 84px}
+  .sign-home .sign-panel{padding:0;grid-template-columns:1.35fr 1fr;column-gap:56px}
+  .sign-home h1{font-size:76px}
+  .sign-home .safety{grid-column:1;grid-row:auto;margin:14px 0 0}
+  .sign-home .gantry{grid-column:2;grid-row:1 / span 6;align-self:center}
+  .sign-home .gantry:after,.sign-home .gantry:before{content:"";position:absolute;top:100%;width:12px;height:900px;background:linear-gradient(90deg,#8d97a8,#4b566b)}
+  .sign-home .gantry:before{left:15%}.sign-home .gantry:after{right:15%}
+}
+.sign-home{overflow:hidden}
+.content h2{position:relative;padding-top:16px}
+.content h2:before{content:"";position:absolute;left:0;top:0;width:46px;height:5px;background:var(--sos);border-radius:2px}
+.dark{--band:var(--night)}
+.trust{background:var(--sign);border:0;color:#fff}
+.trust li{border-color:rgba(255,255,255,.25)}
+.trust strong{color:#fff;font-size:26px}.trust span{color:#fff}
+.situ a{border:0;border-top:5px solid var(--sos);background:var(--road);border-radius:4px 4px 10px 10px}
+.situ a:hover{background:#e1e7f0}
+.compare th:last-child{color:var(--night)}
+.crosses li:before{color:var(--sos)}
+.q summary:after{color:var(--sign)}
+.road .rd,.gantry .shield{flex:none}
+.endcall{background:var(--night);box-shadow:none;border-top:8px solid var(--sos);border-radius:6px 6px 14px 14px;padding:22px 26px 12px}
+footer{background:var(--night)}
+.sign-home .kick{order:-2}
+@media(min-width:760px){.sign-home h1{order:-1;font-size:66px;max-width:16ch}.sign-home .sign-panel>.safety{margin-top:6px}}
+@media(min-width:760px) and (max-width:1199px){.mw-tab{writing-mode:horizontal-tb;top:auto;bottom:16px;left:16px;border-radius:8px;padding:12px 16px;font-size:17px}.mw-tab .rd{margin:0 6px 0 0}}

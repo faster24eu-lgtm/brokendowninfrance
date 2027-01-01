@@ -107,6 +107,10 @@ def cta(big=True):
 </div>'''
 
 
+# changes whenever the styles or script do, so phones never mix an old look with a new page
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(HERE, "assets", f), "rb").read() for f in ("styles.css", "locate.js"))).hexdigest()[:8]
+
+
 def motorway_panel():
     """Opens from the "On a motorway?" buttons on every page (locate.js). Without JavaScript they link to the guide."""
     return f'''<a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a>
@@ -225,16 +229,16 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 <meta property="og:image" content="{BASE}/og.png">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b3d91">
+<meta name="theme-color" content="#0e1626">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v={ASSET_V}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517785509"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-18517785509');</script>
-<script src="/locate.js" defer></script>
+<script src="/locate.js?v={ASSET_V}" defer></script>
 {ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -504,13 +508,14 @@ def build():
 {hero_cta}
 </section>''',
         extra_schema=[home_faq_schema],
-        lead=f'''<p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
-<ul class="dest">
-  <li><span class="shield">24/7</span>Local truck arranged as soon as you book</li>
-  <li><span class="shield">£</span>One fixed price, ferry and tolls included</li>
-  <li><span class="shield">UK</span>Delivered to your door in the UK</li>
-  <li><span class="shield sq">MH</span>Cars, vans, motorhomes and caravans</li>
-</ul>
+        lead=f'''<p class="kick">France to UK recovery, day and night</p>
+<p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
+<div class="gantry"><p class="gantry-h">Your way home</p><ul class="dest">
+  <li><span class="shield">FR</span>Anywhere in mainland France</li>
+  <li><span class="shield">A26</span>Calais, or the best port</li>
+  <li><span class="shield sq">⛴</span>Ferry or tunnel, included</li>
+  <li><span class="shield">UK</span>Your front door</li>
+</ul></div>
 <p class="sign-sub">A local truck comes to you in France. We bring you and your vehicle home across the Channel for one fixed price.</p>
 {price_line}
 {hero_cta}''',
