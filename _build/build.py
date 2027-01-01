@@ -101,8 +101,8 @@ def wa():
 def cta(big=True):
     cls = "cta hero-cta big" if big else "cta hero-cta"
     return f'''<div class="{cls}">
-  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
   <a class="btn wa" href="{wa()}">WhatsApp us</a>
+  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
   <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
 </div>'''
 
@@ -123,7 +123,7 @@ def motorway_panel():
     <li><strong>Let the approved company tow you off.</strong> By law, nobody else can. Ask for the garage's name and phone number.</li>
     <li><strong>Then call us.</strong> We collect from that garage and bring the vehicle home.</li>
   </ol>
-  <div class="cta"><a class="btn sos" href="tel:112">Dial 112</a><a class="btn call" href="tel:{PHONE_TEL}">Call us</a><a class="btn wa" href="{wa()}">WhatsApp</a></div>
+  <div class="cta"><a class="btn sos" href="tel:112">Dial 112</a><a class="btn wa" href="{wa()}">WhatsApp</a><a class="btn call" href="tel:{PHONE_TEL}">Call us</a></div>
   <p><a href="/broken-down-french-motorway/">What it costs and what happens next</a></p>
 </dialog>'''
 
@@ -280,8 +280,8 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
   <p class="wrap small">© {TODAY.year} {BRAND}. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
 <div class="sticky">
-  <a class="btn call" href="tel:{PHONE_TEL}">Call 24/7</a>
   <a class="btn wa" href="{wa()}">WhatsApp</a>
+  <a class="btn call" href="tel:{PHONE_TEL}">Call 24/7</a>
 <a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></div>
 {motorway_panel()}
 </body>
@@ -386,8 +386,8 @@ def build():
     # ================================================================ Home
     price_line = f'<p class="price">Fixed prices from <strong>£{min(PRICES.values())}</strong>, all-in.</p>' if PRICES else ""
     hero_cta = f'''<div class="cta hero-cta">
-  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
   <a class="btn wa" href="{wa()}">WhatsApp us</a>
+  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
   <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
 </div>
 <ul class="reassure">
@@ -510,12 +510,12 @@ def build():
         extra_schema=[home_faq_schema],
         lead=f'''<p class="kick">France to UK recovery, day and night</p>
 <p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
-<div class="gantry"><p class="gantry-h">Your way home</p><ul class="dest">
+<ul class="dest">
   <li><span class="shield">FR</span>Anywhere in mainland France</li>
   <li><span class="shield">A26</span>Calais, or the best port</li>
   <li><span class="shield sq">⛴</span>Ferry or tunnel, included</li>
   <li><span class="shield">UK</span>Your front door</li>
-</ul></div>
+</ul>
 <p class="sign-sub">A local truck comes to you in France. We bring you and your vehicle home across the Channel for one fixed price.</p>
 {price_line}
 {hero_cta}''',
