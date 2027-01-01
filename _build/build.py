@@ -99,11 +99,14 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
     robots = "index,follow" if index else "noindex,follow"
     canonical = f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="en-GB" href="{url}">\n<link rel="alternate" hreflang="x-default" href="{url}">' if index else ""
 
+    # Google Search Console ownership tag: homepage only. Keep it, or verification lapses.
+    verify = '\n<meta name="google-site-verification" content="kZA1sCAzx2rw5yAc0ZQglTAfWlb6B_92KoUG-O8Y1KE" />' if url == BASE + "/" else ""
+
     html = f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{verify}
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="robots" content="{robots}">
