@@ -99,12 +99,53 @@ def wa():
 
 
 def cta(big=True):
-    cls = "cta big" if big else "cta"
+    cls = "cta hero-cta big" if big else "cta hero-cta"
     return f'''<div class="{cls}">
-  <a class="btn call" href="tel:{PHONE_TEL}">Call us 24/7</a>
+  <a class="btn call" href="tel:{PHONE_TEL}"><span class="btn-l">Call us 24/7</span><span class="btn-n">{PHONE_DISPLAY}</span></a>
   <a class="btn wa" href="{wa()}">WhatsApp us</a>
   <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
 </div>'''
+
+
+def motorway_panel():
+    """Opens from the "On a motorway?" buttons on every page (locate.js). Without JavaScript they link to the guide."""
+    return f'''<a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a>
+<dialog id="mw" class="mw" aria-labelledby="mw-h">
+  <button class="mw-x" type="button" aria-label="Close">×</button>
+  <p class="mw-h" id="mw-h">On a French motorway? Do this first</p>
+  <ol class="steps">
+    <li><strong>Get everyone behind the barrier.</strong> Hazards on, hi-vis on, out on the side away from the traffic.</li>
+    <li><strong>Use the orange phone, or dial 112.</strong> Give the motorway number, your direction and the kilometre number on the small roadside sign.</li>
+    <li><strong>Let the approved company tow you off.</strong> By law, nobody else can. Ask for the garage's name and phone number.</li>
+    <li><strong>Then call us.</strong> We collect from that garage and bring the vehicle home.</li>
+  </ol>
+  <div class="cta"><a class="btn sos" href="tel:112">Dial 112</a><a class="btn call" href="tel:{PHONE_TEL}">Call us</a><a class="btn wa" href="{wa()}">WhatsApp</a></div>
+  <p><a href="/broken-down-french-motorway/">What it costs and what happens next</a></p>
+</dialog>'''
+
+
+COVERAGE = [
+    ("Calais and the north", ["/broken-down-calais-dunkirk/", "/broken-down-boulogne-le-touquet/", "/broken-down-lille/", "/broken-down-arras/"]),
+    ("Paris and the east", ["/broken-down-paris/", "/broken-down-reims/", "/broken-down-troyes/", "/broken-down-dijon-beaune/"]),
+    ("Normandy and Brittany", ["/broken-down-normandy-brittany/", "/broken-down-rouen/", "/broken-down-caen-bayeux/", "/broken-down-cherbourg/", "/broken-down-saint-malo/"]),
+    ("The Loire and south-west", ["/broken-down-le-mans/", "/broken-down-tours/", "/broken-down-bordeaux-dordogne/"]),
+    ("The Alps and the south", ["/broken-down-french-alps/", "/broken-down-lyon/", "/broken-down-south-of-france/", "/broken-down-nice-cannes/"]),
+]
+ROADS = [("A26", "Calais to Troyes", "/a26-breakdown/"), ("A16", "Dunkirk to Paris", "/a16-breakdown/"),
+         ("A10", "Paris to Bordeaux", "/a10-breakdown/"), ("A6 A7", "Paris to Marseille", "/a6-a7-breakdown/")]
+
+
+def coverage():
+    names = {**dict(WHERE), **{g["path"]: g["crumb"] for g in guides.GUIDES}}
+    listed = {u for _, us in COVERAGE for u in us} | {u for _, _, u in ROADS}
+    missing = [g["path"] for g in guides.GUIDES if g["kind"] in ("road", "town") and g["path"] not in listed]
+    if missing:
+        PROBLEMS.append(f"homepage coverage is missing {missing}")
+    cards = "".join(f'<div class="area"><h3>{t}</h3><ul>' + "".join(f'<li><a href="{u}">{names[u]}</a></li>' for u in us) + "</ul></div>"
+                    for t, us in COVERAGE)
+    roads = "".join('<a class="road" href="' + u + '">' + "".join(f'<span class="rd">{n}</span>' for n in num.split())
+                    + f"<span>{t}</span></a>" for num, t, u in ROADS)
+    return f'<div class="roads">{roads}</div><div class="areas">{cards}</div>'
 
 
 def quote_form():
@@ -237,7 +278,8 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 <div class="sticky">
   <a class="btn call" href="tel:{PHONE_TEL}">Call 24/7</a>
   <a class="btn wa" href="{wa()}">WhatsApp</a>
-</div>
+<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></div>
+{motorway_panel()}
 </body>
 </html>
 '''
@@ -251,7 +293,7 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 
 
 def faq_block(faqs):
-    html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    html = "".join(f'<details class="q"><summary><h3>{q}</h3></summary><p>{a}</p></details>' for q, a in faqs)
     schema = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     return html, schema
@@ -375,7 +417,7 @@ def build():
 </div>
 </section>
 {jobs_html()}
-<section>
+<section class="band pale">
 {quote_form()}
 </section>
 <section>
@@ -398,15 +440,29 @@ def build():
 </table>
 <p>Got cover and still in a hurry? Ask your insurer before you book us, because most only pay for help they approved. <a href="/insurer-wont-bring-car-home-from-france/">What to do if your insurer says no</a>, or <a href="/no-european-breakdown-cover/">what to do with no cover</a>.</p>
 </section>
-<section>
-<h2>What our fixed price includes</h2>
+<section class="band dark">
+<h2>What we do, and what we don't</h2>
+<div class="dodont">
+<div>
+<h3>One fixed price covers</h3>
 {INCLUDED}
-<p>See <a href="/price-guide/">what France to UK recovery costs</a>.</p>
+</div>
+<div>
+<h3>What we can't help with</h3>
+<ul class="crosses">
+  <li>Towing you off a motorway. By law, only the approved company can</li>
+  <li>Repairs. We bring the vehicle home to a garage you trust</li>
+  <li>Breakdown cover. We're not an insurer, so you pay us directly</li>
+  <li>Corsica. We cover mainland France</li>
+</ul>
+</div>
+</div>
+<p>See <a href="/price-guide/">what affects the price</a>.</p>
 </section>
-<section>
+<section class="band blue">
 <h2>Broken down on a French motorway?</h2>
 <p>{MOTORWAY_RULE} Once you're towed off, call us and we bring the vehicle home from wherever it was taken.</p>
-<p><a href="/broken-down-french-motorway/">What to do after a breakdown on a French motorway</a></p>
+<p><a class="btn sos" href="/broken-down-french-motorway/" data-mw>Show me what to do now</a></p>
 </section>
 <section>
 <h2>Where we collect, and what</h2>
@@ -421,20 +477,21 @@ def build():
 </ul>
 </section>
 <section>
-<h2>Help for where you are now</h2>
-<ul>
-  <li><a href="/breakdown-in-france/">Just broken down</a>: who to call and what to do first</li>
-  <li><a href="/car-stuck-in-french-garage/">Car in a French garage</a>: storage fees, quotes and getting it released</li>
-  <li><a href="/accident-in-france-uk-car/">Had an accident</a>: the French form, and when not to sign it</li>
-  <li><a href="/repair-in-france-or-bring-car-home/">Not sure whether to repair it</a>: a simple way to compare the costs</li>
-  <li><a href="/car-impounded-in-france/">Car towed away or impounded</a>: how to get it back</li>
-  <li><a href="/french-breakdown-phrases/">Don't speak French</a>: phrases to show the driver or garage</li>
-</ul>
+<h2>More help for where you are now</h2>
+<div class="situ">
+  <a href="/car-stuck-in-french-garage/"><strong>Car in a French garage</strong><span>Storage fees, quotes and getting it released</span></a>
+  <a href="/accident-in-france-uk-car/"><strong>Had an accident</strong><span>The French form, and when not to sign it</span></a>
+  <a href="/repair-in-france-or-bring-car-home/"><strong>Repair it or bring it home?</strong><span>A simple way to compare the costs</span></a>
+  <a href="/car-impounded-in-france/"><strong>Car towed or impounded</strong><span>How to get it back</span></a>
+  <a href="/lost-car-keys-in-france/"><strong>Lost the keys</strong><span>Who can make a new one, and what to check first</span></a>
+  <a href="/french-breakdown-phrases/"><strong>Don't speak French</strong><span>Phrases to show the driver or garage</span></a>
+</div>
 <p><a href="/guides/">All our guides</a></p>
 </section>
-<section>
-<h2>Help by town and motorway</h2>
-<ul class="regions">{"".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a></li>' for g in guides.GUIDES if g["kind"] in ("road", "town"))}</ul>
+<section class="band dark">
+<h2>Where in France are you?</h2>
+<p>We collect anywhere in mainland France. Pick your town or motorway for local advice.</p>
+{coverage()}
 </section>
 <section>
 <h2>Questions people ask before they call</h2>

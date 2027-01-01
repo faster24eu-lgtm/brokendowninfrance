@@ -9,7 +9,7 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="tel:"], a[href*="wa.me/"], .btn.loc');
-    if (!a) return;
+    if (!a || a.getAttribute("href") === "tel:112") return; // 112 is not a lead
     if (a.matches('a[href^="tel:"]')) track(CALL); else track(WA);
   }, true);
 
@@ -46,4 +46,12 @@ document.addEventListener("click", function (e) {
     function () { open(base + " My location: ..."); },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
+});
+
+// "On a motorway?" buttons open the steps over the page. They stay plain links if this can't run.
+document.addEventListener("click", function (e) {
+  var d = document.getElementById("mw");
+  if (!d || typeof d.showModal !== "function") return;
+  if (e.target.closest("[data-mw]")) { e.preventDefault(); d.showModal(); }
+  else if (e.target === d || e.target.closest(".mw-x")) d.close();
 });

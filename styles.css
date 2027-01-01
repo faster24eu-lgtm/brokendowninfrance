@@ -170,3 +170,58 @@ footer .small{color:rgba(255,255,255,.75)}
 .quote input,.quote select{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--muted);border-radius:6px}
 .quote input:focus-visible,.quote select:focus-visible{outline:3px solid var(--sos);outline-offset:1px}
 .quote .btn,.quote .small{grid-column:1/-1;margin:0}
+
+/* Full-width colour bands (home) */
+.band{margin:44px 0;padding:14px 0 30px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+.band+.band{margin-top:-44px}
+.band>h2{margin-top:26px}
+.pale{--band:var(--road)}
+.dark{--band:var(--ink);color:#fff}
+.blue{--band:var(--sign);color:#fff}
+.dark>p a,.blue>p a:not(.btn){color:#fff}
+.pale .quote{background:#fff}
+.band .btn{display:inline-block;padding:14px 22px}
+.pale .quote .btn{display:block}
+.btn.sos{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--sos)}
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.dodont>div{background:rgba(255,255,255,.07);border-top:4px solid #4cc27e;border-radius:10px;padding:4px 20px 12px}
+.dodont>div+div{border-top-color:var(--sos)}
+.dodont .ticks li:before{border-color:#4cc27e}
+.crosses{list-style:none;padding:0}
+.crosses li{position:relative;padding:5px 0 5px 30px}
+.crosses li:before{content:"×";position:absolute;left:2px;top:1px;color:#ff8a4c;font-size:26px;line-height:1.4;font-weight:700}
+
+/* French motorway number: white on red, as on the road */
+.rd{display:inline-block;background:#d7262b;color:#fff;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;line-height:1.25;padding:0 7px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #d7262b,inset 0 0 0 3px #fff;padding:3px 9px}
+.roads{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:18px 0}
+.road{display:flex;align-items:center;gap:8px;background:var(--sign);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:12px 14px}
+.road .rd{font-size:21px}
+.road:hover{background:var(--sign-deep)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.area{background:rgba(255,255,255,.07);border-radius:10px;padding:2px 16px 10px}
+.area h3{margin:14px 0 4px}
+.area ul{list-style:none;padding:0;margin:0}
+.area a{display:block;color:#fff;padding:7px 0;text-decoration-color:rgba(255,255,255,.45)}
+
+/* Questions open on tap */
+.q{border-bottom:1px solid var(--line);max-width:76ch}
+.q summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:14px 0}
+.q summary::-webkit-details-marker{display:none}
+.q summary h3{margin:0}
+.q summary:after{content:"+";flex:none;font-size:30px;line-height:1;color:var(--sos);font-weight:600}
+.q[open] summary:after{content:"–"}
+.q p{margin:0 0 18px}
+.q summary:focus-visible{outline:3px solid var(--sos);outline-offset:2px}
+
+/* Motorway steps */
+.mw-tab{position:fixed;left:0;top:45%;z-index:6;writing-mode:vertical-rl;background:var(--sign);color:#fff;text-decoration:none;font-weight:600;padding:14px 9px;border-radius:0 8px 8px 0;box-shadow:0 0 0 2px #fff}
+.mw-tab .rd{writing-mode:horizontal-tb;margin-bottom:6px}
+.mw-tab:hover{background:var(--sign-deep)}
+.mw{border:0;border-radius:14px;padding:22px 22px 10px;max-width:520px;width:calc(100% - 24px);max-height:92vh;overflow:auto;color:var(--ink)}
+.mw::backdrop{background:rgba(20,28,45,.7)}
+.mw-h{font-family:"Barlow Condensed",Arial,sans-serif;font-size:29px;line-height:1.1;font-weight:700;margin:4px 44px 16px 0}
+.mw-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:8px;background:var(--road);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.mw .cta{display:flex;gap:8px;margin:4px 0}
+.mw .btn{flex:1 1 0;padding:14px 6px;font-size:17px}
+@media(max-width:759px){.mw-tab{display:none}.sticky .btn{padding:13px 4px;font-size:16px}}
+@media(max-width:1180px){.mw-tab{padding:10px 4px;font-size:15px}}
