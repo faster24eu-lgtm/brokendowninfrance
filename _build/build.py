@@ -3,11 +3,14 @@
 
 Edit the CONFIG block, then run:  python3 build.py
 """
+import hashlib
 import json
 from urllib.parse import quote
 import os
 import shutil
 from datetime import date
+
+import guides
 
 # ---------------------------------------------------------------- CONFIG
 DOMAIN = "brokendowninfrance.co.uk"
@@ -28,21 +31,39 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")  # build output; copy its contents to the repo root
 ASSETS = os.path.join(HERE, "assets")
 TODAY = date.today()
-UPDATED = TODAY.strftime("%B %Y")
-GOV_TARIFFS = "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/vehicules-que-faire-en-cas-de-panne-sur-autoroute"
+GOV_TARIFFS = "https://www.service-public.gouv.fr/particuliers/vosdroits/F11056?lang=en"
+# Motorway tow rates: new ones apply every 1 January. 2027 = order of 23 December 2026.
+# Night, weekend and bank holiday = day rate + 50%.
+TARIFF_YEAR = 2027
+TOW_LIGHT = 155.61   # on-site repair, or tow up to 1.8 t gross weight
+TOW_HEAVY = 192.41   # tow, over 1.8 t and under 3.5 t
+
+
+def eur(x):
+    return "€" + f"{x + 1e-9:.2f}".replace(".00", "")
+
+
+N_LIGHT, N_HEAVY = eur(TOW_LIGHT * 1.5), eur(TOW_HEAVY * 1.5)
+D_LIGHT, D_HEAVY = eur(TOW_LIGHT), eur(TOW_HEAVY)
 
 NAV = [
     ("/", "Home"),
     ("/price-guide/", "Prices"),
     ("/how-it-works/", "How it works"),
     ("/no-european-breakdown-cover/", "No cover?"),
+    ("/guides/", "Guides"),
     ("/faq/", "FAQ"),
 ]
 WHERE = [
     ("/broken-down-calais-dunkirk/", "Calais & Dunkirk"),
     ("/broken-down-paris/", "Paris"),
+    ("/broken-down-normandy-brittany/", "Normandy & Brittany"),
+    ("/broken-down-bordeaux-dordogne/", "Bordeaux & Dordogne"),
+    ("/broken-down-south-of-france/", "South of France"),
+    ("/broken-down-french-alps/", "French Alps"),
     ("/broken-down-french-motorway/", "On a French motorway"),
     ("/motorhome-caravan-recovery-france/", "Motorhome or caravan"),
+    ("/motorbike-broken-down-france/", "Motorbike"),
 ]
 
 SERVICE = {
@@ -55,6 +76,18 @@ SERVICE = {
 
 PAGES = []  # (path) for sitemap
 PROBLEMS = []
+
+
+LASTMOD_FILE = os.path.join(HERE, "lastmod.json")
+LASTMOD = json.load(open(LASTMOD_FILE)) if os.path.exists(LASTMOD_FILE) else {}
+
+
+def page_date(path, content):
+    """The day this page's content last really changed, so the sitemap stays honest."""
+    digest = hashlib.sha256(content.encode()).hexdigest()[:16]
+    if LASTMOD.get(path, {}).get("hash") != digest:
+        LASTMOD[path] = {"hash": digest, "date": TODAY.isoformat()}
+    return date.fromisoformat(LASTMOD[path]["date"])
 
 
 def wa():
@@ -78,6 +111,7 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
         PROBLEMS.append(f"{path}: description {len(description)} chars")
 
     url = BASE + path
+    updated = page_date(path, title + description + h1 + lead + body)
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{t}</a>' for u, t in NAV)
     where = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in WHERE if u != path)
 
@@ -152,7 +186,7 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 </section>
 <div class="wrap content">
 {body}
-<p class="updated">Last updated {UPDATED}</p>
+<p class="updated">Last updated {updated.strftime("%B %Y")}</p>
 </div>
 </main>
 <footer>
@@ -209,9 +243,27 @@ STEPS = '''<ol class="steps">
 </ol>'''
 
 MOTORWAY_RULE = (f'On French motorways (autoroutes) and expressways, only an approved breakdown company may tow you, '
-                 f'at a price set by the French government. In 2026 that is €151 for a car up to 1.8 tonnes, '
-                 f'€186.72 between 1.8 and 3.5 tonnes, and 50% more at night, at weekends and on bank holidays '
-                 f'(<a href="{GOV_TARIFFS}" rel="nofollow">French government tariffs</a>).')
+                 f'at a price set by the French government. In {TARIFF_YEAR} a tow costs {D_LIGHT} if your vehicle\'s maximum loaded weight is 1.8 tonnes or less, '
+                 f'and {D_HEAVY} from there up to 3.5 tonnes. It\'s 50% more from 6pm to 8am, at weekends and on bank holidays '
+                 f'(<a href="{GOV_TARIFFS}" rel="nofollow">French government rules</a>).')
+RATE_LINE = f"{D_LIGHT} or {D_HEAVY} for a tow on a weekday in {TARIFF_YEAR}, depending on weight, and 50% more at night, at weekends and on bank holidays"
+RATE_NIGHT = f"{N_LIGHT} instead of {D_LIGHT} for a lighter car, and {N_HEAVY} instead of {D_HEAVY} for a heavier one"
+
+
+def fill(text):
+    for k, v in {"[[CTA]]": cta(), "[[RATE_LINE]]": RATE_LINE, "[[RATE_NIGHT]]": RATE_NIGHT,
+                 "[[INSURER_WARNING]]": guides.INSURER_WARNING}.items():
+        text = text.replace(k, v)
+    assert "[[" not in text, text[text.index("[["):][:60]
+    return text
+
+
+def related(path):
+    """Links to other guides, so no page is a dead end."""
+    picks = [g for g in guides.GUIDES if g["path"] != path and g["kind"] == "guide"]
+    i = sum(map(ord, path)) % len(picks)
+    picks = (picks[i:] + picks[:i])[:3]
+    return "<h2>Read next</h2><ul>" + "".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a>: {g["blurb"]}</li>' for g in picks) + "</ul>"
 
 
 def build():
@@ -236,7 +288,7 @@ def build():
     home_faq_html, home_faq_schema = faq_block([
         ("How quickly can you collect my vehicle?", "We arrange a local recovery truck as soon as you book. Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timing when you book."),
         ("How much will it cost?", "One fixed price for the whole job: collection in France, the Channel crossing, tolls, paperwork and delivery to your UK address. You get it on the phone before anything is booked."),
-        ("I have European breakdown cover. Can I still use you?", "Yes. If you'd rather not wait for your insurer, we bring the vehicle home now and give you an itemised invoice to claim back what your policy covers."),
+        ("I have European breakdown cover. Can I still use you?", "Yes, but ring your insurer first. Most only pay for help they arranged or approved, so get their agreement in writing if you want to claim. We'll give you an itemised invoice."),
         ("Can you bring us home as well?", "Yes. Tell us how many people are with you and we'll plan the trip home for everyone."),
     ])
     page(
@@ -268,7 +320,7 @@ def build():
 <tr><td>Price</td><td>Covered up to your policy limits</td><td>One fixed price, agreed upfront</td></tr>
 </tbody>
 </table>
-<p>Covered and still in a hurry? We give you the paperwork to claim back what your policy pays. <a href="/no-european-breakdown-cover/">No European cover? Read this</a>.</p>
+<p>Got cover and still in a hurry? Ask your insurer before you book us, because most only pay for help they approved. <a href="/insurer-wont-bring-car-home-from-france/">What to do if your insurer says no</a>, or <a href="/no-european-breakdown-cover/">what to do with no cover</a>.</p>
 </section>
 <section>
 <h2>What our fixed price includes</h2>
@@ -285,6 +337,17 @@ def build():
 <p>We bring home cars, vans, motorbikes, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, whether they broke down, were in an accident or are stuck in a French garage, anywhere in mainland France. Send us photos on WhatsApp and we'll send the right truck.</p>
 </section>
 <section>
+<h2>Help for where you are now</h2>
+<ul>
+  <li><a href="/breakdown-in-france/">Just broken down</a>: who to call and what to do first</li>
+  <li><a href="/car-stuck-in-french-garage/">Car in a French garage</a>: storage fees, quotes and getting it released</li>
+  <li><a href="/accident-in-france-uk-car/">Had an accident</a>: the French form, and when not to sign it</li>
+  <li><a href="/repair-in-france-or-bring-car-home/">Not sure whether to repair it</a>: a simple way to compare the costs</li>
+  <li><a href="/french-breakdown-phrases/">Don't speak French</a>: phrases to show the driver or garage</li>
+</ul>
+<p><a href="/guides/">All our guides</a></p>
+</section>
+<section>
 <h2>Questions people ask before they call</h2>
 {home_faq_html}
 <p>More answers in the <a href="/faq/">full FAQ</a>.</p>
@@ -297,7 +360,7 @@ def build():
         extra_schema=[home_faq_schema],
         lead=f'''<p class="safety">On a motorway? Get everyone behind the barrier first, then call.</p>
 <ul class="dest">
-  <li><span class="shield">24h</span>Same-day pickup anywhere in France</li>
+  <li><span class="shield">24/7</span>Local truck arranged as soon as you book</li>
   <li><span class="shield">£</span>One fixed price, ferry and tolls included</li>
   <li><span class="shield">UK</span>Delivered to your door in the UK</li>
   <li><span class="shield sq">MH</span>Cars, vans, motorhomes and caravans</li>
@@ -316,7 +379,7 @@ def build():
         table = '<p>Every job is quoted on the phone as one fixed price, usually within a few minutes. Call or WhatsApp with your location and vehicle and you\'ll have the full price before anything is booked.</p>'
     faq_html, faq_schema = faq_block([
         ("Is the price fixed?", "Yes. You get one price for the whole job before we book anything, and it doesn't change."),
-        ("Is it cheaper to wait for my insurer?", "If your European cover includes repatriation, the insurer pays, but it can take weeks. We give you the paperwork to claim our cost back if you'd rather not wait."),
+        ("Is it cheaper to wait for my insurer?", "If your insurer agrees to bring the car home, that's nearly always the cheapest choice, though it can take weeks. If you'd rather use us and claim it back, get their agreement in writing first."),
         ("Do I pay the French motorway tow separately?", "Yes. If you broke down on a French motorway, the first tow off is done by an approved local company at the government-set rate and paid to them. Our price covers everything after that."),
     ])
     page(
@@ -337,33 +400,92 @@ def build():
   <li><strong>Passengers:</strong> we can bring you home with the vehicle, or the vehicle on its own.</li>
   <li><strong>Speed:</strong> a dedicated truck is fastest; sharing a load home can cost less.</li>
 </ul>
+<h2>What do other people pay?</h2>
+<p>As a guide, the RAC put the average cost of bringing a vehicle back to the UK from Europe at {guides.src("rac_data", "£1,507 in 2025")}, and describes France as one of the cheaper countries. That's an average, not our price. A small car from Calais and a large motorhome from Nice are very different jobs.</p>
+<h2>What isn't in our price</h2>
+<ul>
+  <li><strong>The first tow off a motorway.</strong> You pay the approved French company: {RATE_LINE}.</li>
+  <li><strong>The French garage's bill.</strong> Inspection, repairs and storage are between you and the garage, and it can keep the car until they're paid. <a href="/car-stuck-in-french-garage/">How garage charges work</a>.</li>
+  <li><strong>Repairs in the UK</strong> once the car is home.</li>
+</ul>
+<h2>How to compare quotes</h2>
+<p>Ask every company the same questions, and get the answers in writing:</p>
+<ol class="steps">
+  <li>Is that the total, with the crossing, tolls, tax and customs paperwork?</li>
+  <li>Is it delivered to my address, or only to a port or depot?</li>
+  <li>What happens to the price if the car won't roll or steer?</li>
+  <li>Is the car insured while you have it, and for how much?</li>
+  <li>When do I pay, and how?</li>
+</ol>
+<p>A low price that leaves out the crossing, or ends at Dover, isn't low. Be careful with anyone who wants the whole amount by bank transfer before they've told you who is collecting the car.</p>
+<h2>Four ways to keep the cost down</h2>
+<ul>
+  <li>Get the car to a free, safe place early, so garage storage doesn't build up.</li>
+  <li>Be flexible on the day, if you can. Ask about sharing a load.</li>
+  <li>Tell us everything about the vehicle at the start, so the right truck comes first time.</li>
+  <li>Check whether repairing it there is cheaper. <a href="/repair-in-france-or-bring-car-home/">Here's how to work it out</a>.</li>
+</ul>
 <h2>Price questions</h2>
 {faq_html}''',
         crumb="Price guide", extra_schema=[faq_schema],
     )
 
     # ================================================================ No European cover
+    faq_html, faq_schema = faq_block([
+        ("What happens if I break down in France without breakdown cover?", "You pay for the tow, the garage and getting the car home yourself. On a motorway the first tow has a price set by the government. Everywhere else, agree the price first."),
+        ("Will the AA or RAC help me if I'm not covered in Europe?", "Generally not. European cover has to be bought before you travel. Ring and ask anyway, in case your policy includes more than you think."),
+        ("Can the British Embassy help?", "Not with the car or the cost. They help people in serious trouble, such as after an assault, an arrest or a serious injury, or with a lost passport."),
+        ("Can I leave my car in France while I find the money?", "Yes, somewhere safe and legal. A friend's drive or a campsite may be free, while a garage will probably charge by the day. Keep the car taxed and insured."),
+    ])
     page(
         "/no-european-breakdown-cover/",
         "Broken Down in France With No European Cover? Get Home",
         "No European breakdown cover? We bring you and your car home from France for one fixed price. No membership, no claim to wait on. English-speaking, 24/7.",
         "Broken down in France with no European cover?",
-        f'''<p>You can still get home quickly. We work directly for you: no membership, no policy, no claim to wait on. You get one fixed price for the whole trip home.</p>
+        f'''<p>You can still get home. Having no cover means you choose who helps and you pay for it yourself, so the main thing is to keep control of the costs.</p>
 {cta()}
+<h2>First, make sure you really have no cover</h2>
+<p>It takes ten minutes, and it could save you the whole bill. Check these before you pay for anything beyond the first tow:</p>
+<ul>
+  <li><strong>Your car insurance.</strong> Look for "European assistance" or "breakdown" in the policy, or ring and ask.</li>
+  <li><strong>Your bank account.</strong> Some paid-for current accounts include European breakdown cover.</li>
+  <li><strong>The car's maker.</strong> Newer cars often come with roadside assistance that works in Europe, sometimes renewed by a main dealer service.</li>
+  <li><strong>Your UK breakdown policy.</strong> Basic cover usually stops at the Channel, but yours may have a European add-on.</li>
+  <li><strong>Your travel insurance.</strong> It's less likely to cover the car, but it may pay for hotels or changed tickets.</li>
+</ul>
+<p>It's too late to buy a policy now. Breakdown cover only works for breakdowns that happen after you've bought it.</p>
 <h2>What to do right now</h2>
 <ol class="steps">
-  <li><strong>Get safe.</strong> Put on a hi-vis vest, put out your warning triangle if it's safe to, and get everyone away from the traffic, behind a barrier if there is one.</li>
-  <li><strong>On a motorway, use the orange emergency phone or dial 112.</strong> {MOTORWAY_RULE}</li>
-  <li><strong>Call or WhatsApp us.</strong> Send your location pin and a photo of the vehicle.</li>
-  <li><strong>Get your price.</strong> One fixed price for collection, the crossing and delivery home.</li>
+  <li><strong>Get safe.</strong> Vests on, out on the right-hand side, everyone behind the barrier or well away from the road.</li>
+  <li><strong>On a motorway, use the orange phone or dial 112.</strong> You can't choose the tow company there.</li>
+  <li><strong>Off the motorway, agree a price before the truck comes.</strong> Ask for the total with tax, and where the car will be taken.</li>
+  <li><strong>Ask for a diagnosis, not a repair.</strong> Don't sign an "ordre de réparation" until you've seen a price.</li>
+  <li><strong>Send us the details.</strong> We'll give you one fixed price for bringing it home, so you have something to compare.</li>
 </ol>
+<h2>What you'll have to pay for</h2>
+<table>
+<thead><tr><th>Cost</th><th>How much</th></tr></thead>
+<tbody>
+<tr><td>Motorway tow, weekday</td><td>{D_LIGHT} or {D_HEAVY}, set by the government</td></tr>
+<tr><td>Motorway tow, night, weekend or bank holiday</td><td>{N_LIGHT} or {N_HEAVY}</td></tr>
+<tr><td>Tow on other roads</td><td>No set price, so ask first</td></tr>
+<tr><td>Garage diagnosis</td><td>Set by the garage. They must tell you before charging for a quote</td></tr>
+<tr><td>Garage storage</td><td>A daily price set by the garage, which must be on display</td></tr>
+<tr><td>Bringing the car to the UK</td><td>One fixed price from us. The average from Europe was {guides.src("rac_data", "£1,507 in 2025")}, according to the RAC</td></tr>
+</tbody>
+</table>
+<h2>Repair it, bring it home, or leave it?</h2>
+<p>With no insurer, the choice is yours, and that's a good thing. Nobody can write your car off because it isn't worth enough. But nobody else is paying, so compare before you commit. Our guide to <a href="/repair-in-france-or-bring-car-home/">repairing in France or bringing the car home</a> has a simple sum to do, plus how scrapping works if the car isn't worth saving.</p>
 <h2>Already towed to a French garage?</h2>
-<p>Tell us the garage name and town. We collect the vehicle from there and bring it home. Don't speak French? <a href="/broken-down-french-motorway/">Show the garage our note in French</a> asking them to keep the car for us.</p>
-<h2>Your insurer says it will take weeks?</h2>
-<p>Insurer repatriation can be slow. If you'd rather not wait, we bring the vehicle home now and give you the paperwork to claim back what your policy covers.</p>
-<h2>What's included</h2>
+<p>Tell us the garage's name and town, and we'll collect the car from there. Ask about storage charges today, as they can add up fast. <a href="/car-stuck-in-french-garage/">What a French garage can and can't charge you</a>. No French? <a href="/broken-down-french-motorway/#note">Show them our note</a> asking them to keep the car for us.</p>
+<h2>How do you get home?</h2>
+<p>You don't have to wait with the car. You can take the train or fly, and have the car follow. If you'd like to travel back with it, tell us how many of you there are when you call.</p>
+<h2>What our price includes</h2>
 {INCLUDED}
-<p>See the <a href="/price-guide/">price guide</a>.</p>''',
+<p><a href="/price-guide/">What changes the price, and how to compare quotes</a>.</p>
+<h2>Common questions</h2>
+{faq_html}''',
+        extra_schema=[faq_schema],
         crumb="No European cover",
     )
 
@@ -373,7 +495,7 @@ def build():
         "How France to UK Vehicle Recovery Works, Step by Step",
         "How we bring your car home from France: call our team, get one fixed price, a local truck collects in France, and we deliver to your door in the UK.",
         "How France to UK recovery works",
-        f'''<p>Four steps, one team, one fixed price.</p>
+        f'''<p>You deal with one English-speaking team from the first call until the car is back in the UK.</p>
 {STEPS}
 {cta()}
 <h2>What we need from you</h2>
@@ -388,13 +510,26 @@ def build():
 <h2>Documents to have ready</h2>
 <ul>
   <li><strong>V5C logbook</strong>, or a photo of it: proves the vehicle is yours for the crossing.</li>
-  <li><strong>Insurance certificate</strong>, if you'll claim the cost back later.</li>
+  <li><strong>Insurance certificate</strong>: it helps show the car was yours in the UK before the trip.</li>
   <li><strong>Keys</strong>, all sets: the driver needs them to load and unload.</li>
   <li><strong>Any French garage or tow paperwork</strong>: the invoice and the garage's address.</li>
 </ul>
 <p>Leave personal belongings and valuables out of the vehicle where you can.</p>
 <h2>Claiming the cost back</h2>
-<p>If your car insurance or a European breakdown policy covers repatriation, we give you an itemised invoice to send to your insurer. Check your policy for what it pays.</p>
+<p>Ring your insurer before you book us. Most only pay for help they arranged or approved. If they agree in writing, we'll give you an itemised invoice to send them. <a href="/insurer-wont-bring-car-home-from-france/">What to do if they say no</a>.</p>
+<h2>What slows a collection down</h2>
+<p>Most delays have nothing to do with the driving. These are the usual causes, and how to avoid them:</p>
+<ul>
+  <li><strong>An unpaid garage bill.</strong> The garage can keep the car until it's settled, so pay before the truck arrives.</li>
+  <li><strong>A missing key.</strong> Without it the steering may stay locked. Tell the garage where it is.</li>
+  <li><strong>Garage closing times.</strong> Lunch, Sundays, Mondays and August all catch people out.</li>
+  <li><strong>The wrong details.</strong> A van with a roof rack or a car with a bent wheel may need a different truck. Photos prevent this.</li>
+  <li><strong>Weather and strikes.</strong> Both can hold up Channel crossings. We'll tell you if that happens.</li>
+</ul>
+<h2>Crossing the border</h2>
+<p>A UK vehicle coming back from France goes through customs. For your own car that normally means no tax, as long as it comes back within three years and hasn't been upgraded. <a href="/vehicle-repatriation-france-to-uk/">How repatriation and customs work</a>.</p>
+<h2>When the car arrives</h2>
+<p>Have someone there to check it and take the key. Compare it with the photos you took before it was collected. If it has no MOT or won't start, a garage is a better place to deliver it than your street, so book the garage first.</p>
 <h2>Who does the work</h2>
 <p>One English-speaking team handles your job from the first call to delivery. In France, a local recovery partner near you does the roadside collection. We then arrange the Channel crossing and the delivery to your UK address.</p>
 <h2>How long it takes</h2>
@@ -406,7 +541,7 @@ def build():
     calais_faq, calais_schema = faq_block([
         ("How quickly can my car be home from Calais?", "Calais is the shortest route home, just across the Channel from Dover and Folkestone. Cars collected around Calais are often back in the UK the same or the next day; we confirm the timing when you book."),
         ("Can you collect from the port or the tunnel terminal?", "We collect from the roads and car parks around the ports and from local garages and yards. Inside the port or terminal itself, follow the staff's instructions first and tell us where the car has been moved to."),
-        ("Do I have to travel home with the car?", "No. You can travel on as a foot passenger or by train, and we deliver the car to your UK address separately."),
+        ("Do I have to travel home with the car?", "No. You can go home on your own, and we deliver the car to your UK address separately. Check with the ferry company first, because not every sailing takes foot passengers, and Eurotunnel doesn't take them at all."),
     ])
     page(
         "/broken-down-calais-dunkirk/",
@@ -425,7 +560,20 @@ def build():
 <h2>Broken down on the A16 or A26?</h2>
 <p>Get everyone behind the barrier and use the orange emergency phone. {MOTORWAY_RULE} Once you're safe, call us and we arrange the rest: collection from the yard, the crossing and delivery home. <a href="/broken-down-french-motorway/">What to do on a French motorway</a>.</p>
 <h2>Broken down just before your crossing?</h2>
-<p>If your car won't make the ferry or the tunnel, call us before you miss the slot. We can collect the car and bring it home, and you can travel on as a foot passenger.</p>
+<p>If your car won't make the ferry or the tunnel, call us before you miss the slot. We can collect the car and bring it home.</p>
+<p>Then sort out your own trip:</p>
+<ul>
+  <li><strong>Tell the operator now.</strong> Changing a ticket before departure is much easier than after.</li>
+  <li><strong>Ferry:</strong> ask if they take foot passengers on your sailing. Many Channel sailings don't.</li>
+  <li><strong>Eurotunnel (LeShuttle):</strong> you can only travel in a vehicle, so you'll need another way home.</li>
+  <li><strong>Train:</strong> trains run from Calais to Lille, where you can catch the Eurostar to London.</li>
+</ul>
+<h2>Will the car make it if you drive gently?</h2>
+<p>It's tempting this close to home. Don't try it with a red warning light, an overheating engine, soft brakes or heavy smoke. If it stops in the queue or on the ramp, you'll hold up the whole boat, and the port may have it towed at your cost. If you're not sure, send us a video of the noise or a photo of the dashboard.</p>
+<h2>Staying safe near the ports</h2>
+<p>The UK government advises drivers near Calais to {guides.src("fcdo", "keep doors locked and not leave the vehicle unattended")}, because people sometimes try to get into vehicles heading for the UK. If you have to leave the car, lock it, take your valuables, and check the boot, roof box and any awning before it's loaded. If you feel unsafe, call 112.</p>
+<h2>Somewhere to wait</h2>
+<p>The Cité Europe shopping centre at Coquelles, next to the tunnel, has food, toilets and plenty of parking. In Calais itself, cafés and hotels near the town hall and station are easier to reach than the port. Wherever you wait, send us a location pin.</p>
 <h2>What's included</h2>
 {INCLUDED}
 <p>See the <a href="/price-guide/">price guide</a>.</p>
@@ -455,8 +603,18 @@ def build():
   <li>Disneyland Paris and the east of Île-de-France</li>
   <li>The rest of Île-de-France</li>
 </ul>
-<h2>Stuck on the Périphérique or a motorway?</h2>
-<p>Put your hazards on and get everyone out on the safe side if you can. {MOTORWAY_RULE} We collect from wherever the vehicle is taken. <a href="/broken-down-french-motorway/">What to do on a French motorway</a>.</p>
+<h2>Stuck on the Périphérique?</h2>
+<p>The ring road has no hard shoulder for most of the way round, and traffic from the slip roads has priority. If the car still moves, take the next exit ("porte"). If it doesn't, put your hazards on, get out only if you can do it safely, get behind the barrier and call 112. Tell them which ring you're on, "intérieur" (clockwise) or "extérieur", and the last exit you passed. You can't choose the tow company there, and the car may be taken to a nearby pound or garage. Ask where before the truck leaves.</p>
+<h2>In an underground car park?</h2>
+<p>Many Paris car parks have a height limit of about 1.9 metres, which is too low for a normal recovery truck. The car may have to be pushed or winched up to the street first. Send us a photo of the height sign, the level and the bay number. Ask the attendant what happens with the parking charge while you wait.</p>
+<h2>Broken down at Disneyland Paris?</h2>
+<p>Tell the car park staff first and ask what help they have on site. If the car needs to go home, give us the car park row, or your hotel's name if you're staying there. Enjoy the rest of your day, as you don't need to stand next to the car.</p>
+<h2>Don't let it get towed away</h2>
+<p>Paris is strict about parking. A broken-down car in a bus lane or delivery bay can be fined and taken to a pound, and you'll pay to get it back. Move it to a legal space if it rolls, pay for the parking, and put a note on the dashboard: <span lang="fr"><strong>"En panne, dépanneuse prévue"</strong></span> ("Broken down, tow truck coming"). The note is polite, but it won't cancel a fine.</p>
+<h2>Getting home from Paris without the car</h2>
+<p>This is the easiest place in France to be without a car. The Eurostar runs from Gare du Nord to London, and both main airports have plenty of UK flights. Go home, and we'll bring the car.</p>
+<h2>On a motorway around Paris?</h2>
+<p>{MOTORWAY_RULE} We collect from wherever the vehicle is taken. <a href="/broken-down-french-motorway/">What to do on a French motorway</a>.</p>
 <h2>What's included</h2>
 {INCLUDED}
 <p>See the <a href="/price-guide/">price guide</a>.</p>
@@ -468,39 +626,49 @@ def build():
     # ================================================================ French motorway (new)
     faq_html, faq_schema = faq_block([
         ("Can I call my own recovery company on a French motorway?", "No. On French motorways and expressways only the approved company for that stretch may tow you off. After that, you can choose who brings the vehicle home."),
-        ("How much is a tow on a French motorway in 2026?", "€151 for a vehicle up to 1.8 tonnes, €186.72 between 1.8 and 3.5 tonnes, plus 50% at night, at weekends and on bank holidays. Parts and extra labour are charged on top."),
+        (f"How much is a tow on a French motorway in {TARIFF_YEAR}?", f"{D_LIGHT} for a vehicle with a maximum loaded weight up to 1.8 tonnes, or {D_HEAVY} from there up to 3.5 tonnes. From 6pm to 8am, at weekends and on bank holidays it's {N_LIGHT} or {N_HEAVY}. Parts are extra."),
+        ("How long does the tow truck take to come?", "The rules say the company must reach you within 30 minutes of your call from an emergency phone. Bad weather or a busy holiday Saturday can make it longer."),
         ("Where will my car be taken?", "To the approved company's garage, or to a place you choose within 5 km of the motorway exit."),
         ("How do I get my car home to the UK from there?", "Call us with the garage name and town. We collect it and deliver it to your UK address for one fixed price."),
     ])
     page(
         "/broken-down-french-motorway/",
-        "Broken Down on a French Motorway? What to Do in 2026",
-        "Broken down on a French autoroute? Who tows you, the 2026 government-set prices, where your car goes, and how to get it home to the UK. English team 24/7.",
+        "Broken Down on a French Motorway? What to Do in 2027",
+        "Broken down on a French autoroute? Who tows you, the 2027 government-set prices, where your car goes, and how to get it home to the UK. English team 24/7.",
         "Broken down on a French motorway: what to do",
-        f'''<p>On French motorways the rules are different from the UK. Here's what happens, what it costs in 2026, and how to get your vehicle home.</p>
+        f'''<p>On French motorways the rules are different from the UK. Here's what happens, what it costs in {TARIFF_YEAR}, and how to get your vehicle home.</p>
 {cta()}
 <h2>1. Get safe first</h2>
 <ul>
   <li>Pull onto the hard shoulder as far right as you can and switch on your hazard lights.</li>
   <li>Put on your hi-vis vest before you get out. French law requires one for the driver in the car.</li>
-  <li>Get everyone out on the passenger side and behind the barrier.</li>
+  <li><strong>Get out on the right-hand side, away from the traffic.</strong> In a UK car that's the driver's side. Your front passenger is next to the traffic, so they should climb across and follow you out.</li>
+  <li>Get everyone behind the barrier, and stand a few metres back from the car, towards the oncoming traffic, so you're not hit if it's pushed forward.</li>
+  <li>Don't put out a warning triangle on a motorway if it means walking along the hard shoulder.</li>
+  <li>Leave pets in the car unless it's hot or smoking. If you take them out, keep them on a short lead.</li>
 </ul>
 <h2>2. Call from the orange phone or dial 112</h2>
-<p>Orange emergency phones stand every 2 km. They connect you to the motorway operator, who sends the approved breakdown company and knows exactly where you are. Without a phone nearby, dial 112.</p>
+<p>Orange emergency phones stand about every 2 km. Walk behind the barrier to reach one, never along the road. They connect you to the motorway operator, who sends the approved breakdown company and knows exactly where you are. Without a phone nearby, dial 112.</p>
 <h2>3. Who tows you, and what it costs</h2>
-<p>{MOTORWAY_RULE}</p>
+<p>Only the approved company for that stretch may tow you, and it must charge the government's price. You can't bring in your own recovery company, and neither can your insurer.</p>
 <table>
-<thead><tr><th>2026 government rate</th><th>Weekday daytime</th><th>Night, weekend, bank holiday</th></tr></thead>
+<thead><tr><th>{TARIFF_YEAR} rate, tax included</th><th>Weekday, 8am to 6pm</th><th>Night, weekend, bank holiday</th></tr></thead>
 <tbody>
-<tr><td>Roadside repair (up to 30 min), under 3.5 t</td><td>€151</td><td>€226.50</td></tr>
-<tr><td>Tow, vehicle up to 1.8 t</td><td>€151</td><td>€226.50</td></tr>
-<tr><td>Tow, vehicle 1.8 t to 3.5 t</td><td>€186.72</td><td>€280.08</td></tr>
+<tr><td>Repaired at the roadside (up to 30 min), under 3.5 t</td><td>{D_LIGHT}</td><td>{N_LIGHT}</td></tr>
+<tr><td>Towed, 1.8 t or less</td><td>{D_LIGHT}</td><td>{N_LIGHT}</td></tr>
+<tr><td>Towed, over 1.8 t and under 3.5 t</td><td>{D_HEAVY}</td><td>{N_HEAVY}</td></tr>
 </tbody>
 </table>
-<p class="small">Source: <a href="{GOV_TARIFFS}" rel="nofollow">French Ministry of the Economy, tariffs in force since 1 January 2026</a>. Parts, labour beyond 30 minutes and towing beyond 5 km from the exit are extra. The rate must be displayed in the tow truck.</p>
+<p class="small">Rates from 1 January {TARIFF_YEAR}, set by the French government order of 23 December 2026. The night and weekend rate is the day rate plus 50%. Rules: <a href="{GOV_TARIFFS}" rel="nofollow">Service-Public, the French government's information site</a>, which may still show last year's figures. Parts are extra.</p>
+<h3>Which weight is yours?</h3>
+<p>It's the most the vehicle is allowed to weigh fully loaded, not what it weighs empty. Look at box F.1 on your V5C. Many family cars and most SUVs are over 1,800 kg, so don't be surprised to pay the higher rate.</p>
+<h3>Over 3.5 tonnes?</h3>
+<p>The government's price doesn't cover heavier vehicles, such as big motorhomes. Ask for the price before they load it.</p>
+<h3>Check the bill</h3>
+<p>The prices must be on display in the truck, and you must get an invoice listing what was done. Keep it: your insurer may refund it if you have cover. If you think you've been overcharged, you can report it to the French consumer service through its SignalConso website.</p>
 <h2>4. Where your vehicle goes</h2>
-<p>The approved company takes it to its own garage or to a place you choose within 5 km of the motorway exit. Ask for the garage name, the town and a phone number before the truck leaves.</p>
-<h2>Show this to the French tow driver or garage</h2>
+<p>If the car can't be fixed at the roadside, the approved company takes it to its own garage or to a place you choose within 5 km of the motorway exit. Ask for the garage name, the town and a phone number before the truck leaves.</p>
+<h2 id="note">Show this to the French tow driver or garage</h2>
 <p>Most French recovery drivers don't speak English. Show them this on your phone:</p>
 <div class="fr" lang="fr">
 <p><strong>Bonjour. Ce véhicule sera rapatrié au Royaume-Uni par notre société.</strong></p>
@@ -547,23 +715,74 @@ def build():
 </ul>
 <h2>Coming home with your pets</h2>
 <p>If your pets need to travel home with you rather than in the vehicle, tell us when you call so we can plan the trip home for everyone.</p>
+<p>Dog owners, watch the clock. Your dog's tapeworm treatment must be given by a vet {guides.src("pets", "between 24 hours and 5 days before you reach Great Britain")}. If the breakdown delays you past that, you'll need another treatment from a French vet before you cross. Keep the pet passport or health certificate with you, not in the motorhome.</p>
 <h2>Broken down at a campsite or aire?</h2>
-<p>Send us the campsite name or a location pin. We arrange collection from there. If it's on a motorway, the first tow is done by the approved local company (<a href="/broken-down-french-motorway/">how motorway breakdowns work</a>); heavier vehicles cost more at the government rate.</p>
+<p>Send us the campsite name or a location pin. We arrange collection from there. If it's on a motorway, the first tow is done by the approved local company (<a href="/broken-down-french-motorway/">how motorway breakdowns work</a>). Over 3.5 tonnes, the government's set prices don't apply, so ask for a price first.</p>
+<h2>Know your numbers before you call</h2>
+<p>With a motorhome, the wrong truck means a wasted trip. These four numbers decide which one we send:</p>
+<table>
+<thead><tr><th>Number</th><th>Where to find it</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Maximum weight</td><td>V5C box F.1, or the plate by the door or under the bonnet</td><td>Over 3.5 tonnes needs a bigger truck</td></tr>
+<tr><td>Height, with the air con and satellite dish</td><td>Often on a sticker in the cab</td><td>Bridges, tunnels and the ferry deck</td></tr>
+<tr><td>Length, with the bike rack or towbar</td><td>Handbook, or measure it</td><td>Space on the truck and the crossing price</td></tr>
+<tr><td>Rear overhang</td><td>Back wheel to the end of the body</td><td>Long overhangs can scrape on the loading ramp</td></tr>
+</tbody>
+</table>
+<h2>Base vehicle or living area?</h2>
+<p>If the engine, gearbox or brakes have failed, a French Fiat, Citroën, Peugeot, Renault or Ford van garage can often look at it, whatever name is on the side of your motorhome. Ask for a garage that takes "véhicules utilitaires", and say how high yours is, as many workshops have a low door. If the fault is in the living area, such as the gas, water or electrics, you need a motorhome dealer, and it can usually wait until you're home.</p>
+<h2>The tow car has broken down, but the caravan is fine</h2>
+<p>You have three choices: bring both home together, have someone with a suitable car and licence come out to tow the caravan back, or leave the caravan in storage at a campsite and collect it later. Many French campsites rent out winter storage. Nobody is allowed to ride in a moving caravan in France. If you'd like a price for both, tell us the weight of each.</p>
 <h2>What's included</h2>
 {INCLUDED}
 <p>Prices depend on size and distance. See the <a href="/price-guide/">price guide</a>.</p>''',
         crumb="Motorhome & caravan",
     )
 
+    # ================================================================ Guides and areas (text in guides.py)
+    for g in guides.GUIDES:
+        faq_html, faq_schema = faq_block(g["faqs"])
+        page(g["path"], g["title"], g["desc"], g["h1"],
+             fill(g["body"]) + f"\n<h2>Common questions</h2>\n{faq_html}\n" + related(g["path"]),
+             crumb=g["crumb"], extra_schema=[faq_schema])
+
+    def listing(kind):
+        return "<ul>" + "".join(f'<li><a href="{g["path"]}"><strong>{g["crumb"]}</strong></a><br>{g["blurb"]}</li>' for g in guides.GUIDES if g["kind"] == kind) + "</ul>"
+    page(
+        "/guides/",
+        "Breakdown in France Guides for UK Drivers",
+        "Plain-English guides for UK drivers who have broken down in France: who to call, garage fees, accidents, insurers, customs rules and help by area.",
+        "Guides for UK drivers stuck in France",
+        f'''<p>Short, practical guides for when something has gone wrong. Where a French or UK rule matters, we link to the source so you can check it yourself.</p>
+<h2>If you're stuck now</h2>
+<p>Start with <a href="/breakdown-in-france/">what to do and who to call</a>. On a motorway, read <a href="/broken-down-french-motorway/">the motorway rules and {TARIFF_YEAR} prices</a>.</p>
+{cta()}
+<h2>Guides by problem</h2>
+{listing("guide")}
+<ul><li><a href="/no-european-breakdown-cover/"><strong>No European cover</strong></a><br>What to check first, and what you'll have to pay for.</li>
+<li><a href="/motorhome-caravan-recovery-france/"><strong>Motorhomes and caravans</strong></a><br>The sizes we need, pets, and what to do with the caravan.</li></ul>
+<h2>Help by area</h2>
+{listing("area")}
+<ul><li><a href="/broken-down-calais-dunkirk/"><strong>Calais and Dunkirk</strong></a><br>When you nearly made it to the boat.</li>
+<li><a href="/broken-down-paris/"><strong>Paris</strong></a><br>The Périphérique, underground car parks and Disneyland.</li></ul>''',
+        crumb="Guides",
+    )
+
     # ================================================================ FAQ
     faq_html, faq_schema = faq_block([
         ("How long does it take to get my car back to the UK?", "Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timeline when you book."),
-        ("Do I need European breakdown cover?", "No. We work directly for you. If you do have cover, we give you the paperwork to claim the cost back."),
+        ("Do I need European breakdown cover?", "No. We work directly for you. If you do have cover, ring your insurer before you book us, because most only pay for help they arranged or approved."),
         ("How much does it cost?", "One fixed price covering collection in France, the Channel crossing, tolls, paperwork and delivery to your UK address. You get it before anything is booked."),
         ("Can you bring us home too?", "Yes, we can arrange for the driver and passengers to come home with the vehicle. Tell us how many people when you call."),
         ("Which vehicles can you bring home?", "Cars, vans, motorbikes, motorhomes and caravans, including accident-damaged vehicles and cars that won't start."),
         ("My car is already in a French garage. Can you collect it?", "Yes. Tell us the garage name and town, and we collect it from there."),
         ("I broke down on a French motorway. Who tows me first?", "Only the approved company for that stretch of motorway may tow you off, at a government-set price. Once you're safe, call us and we arrange everything after that."),
+        ("Will I have to pay customs duty or VAT on my own car?", "Normally not. A UK car that comes back within three years, without upgrades, can usually claim Returned Goods Relief from HMRC. Have your V5C ready."),
+        ("Can you collect my car if I've already gone home?", "Yes. We need a photo of the V5C, the key left with the car, and the garage or campsite's details. Any garage bill has to be paid first."),
+        ("What if my car has no MOT or tax?", "We can still bring it, because it travels on a truck. If it's untaxed you must declare it off the road (SORN) straight away. If it has no MOT, have it delivered to a garage or private land."),
+        ("Can I leave my things in the car?", "Take out valuables, documents, medicines and anything you'd hate to lose. Tell us if there's a lot of luggage left, because of the weight and the customs check."),
+        ("Is my car insured on the way home?", "Yes, insurance while we transport it is part of the price. Take photos before it's collected."),
+        ("Do you cover Corsica?", "We cover mainland France. Call us if the car is on an island, and we'll tell you honestly whether we can help."),
         ("Do you answer at night and at weekends?", "Yes. Our English-speaking team answers 24 hours a day, 7 days a week."),
     ])
     page(
@@ -571,7 +790,7 @@ def build():
         "France to UK Car Recovery: Questions Answered",
         "Answers about bringing a broken-down car home from France: cost, timing, insurance, passengers, motorhomes and French motorway breakdowns.",
         "France to UK recovery: questions answered",
-        faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a> and the <a href="/price-guide/">price guide</a>.</p>' + cta(),
+        faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, the <a href="/price-guide/">price guide</a> and <a href="/guides/">all our guides</a>.</p>' + cta(),
         crumb="FAQ", extra_schema=[faq_schema],
     )
 
@@ -586,9 +805,11 @@ def build():
     )
 
     # ================================================================ sitemap + robots
-    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in PAGES)
+    urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{LASTMOD[p]["date"]}</lastmod></url>" for p in PAGES)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    with open(LASTMOD_FILE, "w") as f:
+        json.dump(LASTMOD, f, indent=1, sort_keys=True)
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 
