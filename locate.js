@@ -12,6 +12,17 @@
     if (!a) return;
     if (a.matches('a[href^="tel:"]')) track(CALL); else track(WA);
   }, true);
+
+  // Quote form: turns the answers into a WhatsApp message. Nothing is stored.
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest("form.quote");
+    if (!f) return;
+    e.preventDefault();
+    var lines = ["Hi, I need a price to bring a vehicle home from France."];
+    f.querySelectorAll("input, select").forEach(function (i) { lines.push(i.name + ": " + i.value.trim()); });
+    track(WA);
+    window.location.href = "https://wa.me/" + f.getAttribute("data-wa") + "?text=" + encodeURIComponent(lines.join("\n"));
+  });
 })();
 
 // "Send my location on WhatsApp": gets the phone's GPS position and opens

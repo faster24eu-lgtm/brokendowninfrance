@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2027-01-01",
-  "hash": "7d81b1366aff1f1e"
+  "hash": "5846d70a7b0df1bc"
  },
  "/404": {
   "date": "2027-01-01",
@@ -119,9 +119,21 @@
   "date": "2027-01-01",
   "hash": "b653b6c64495de18"
  },
+ "/car-left-in-france/": {
+  "date": "2027-01-01",
+  "hash": "4d7d4f4d4f308417"
+ },
+ "/car-recovery-france-to-uk/": {
+  "date": "2027-01-01",
+  "hash": "cf757a457105dc2e"
+ },
  "/car-stuck-in-french-garage/": {
   "date": "2027-01-01",
   "hash": "d86f3f1b98401bd2"
+ },
+ "/classic-sports-car-recovery-france/": {
+  "date": "2027-01-01",
+  "hash": "0be5c96f6b9b7b32"
  },
  "/electric-car-broken-down-france/": {
   "date": "2027-01-01",
@@ -137,7 +149,7 @@
  },
  "/guides/": {
   "date": "2027-01-01",
-  "hash": "0580b23de296e53c"
+  "hash": "b502710a294d22d8"
  },
  "/how-it-works/": {
   "date": "2027-01-01",
@@ -165,11 +177,15 @@
  },
  "/price-guide/": {
   "date": "2027-01-01",
-  "hash": "501bc2222b212833"
+  "hash": "a291a5d2491a03cb"
  },
  "/repair-in-france-or-bring-car-home/": {
   "date": "2027-01-01",
   "hash": "ee0bc5e83cc6ef9b"
+ },
+ "/van-recovery-france-to-uk/": {
+  "date": "2027-01-01",
+  "hash": "21225bffdd10f816"
  },
  "/vehicle-repatriation-france-to-uk/": {
   "date": "2027-01-01",

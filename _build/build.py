@@ -12,6 +12,7 @@ from datetime import date
 
 import guides
 import places  # noqa: F401  adds town, road and problem pages to guides.GUIDES
+import services  # noqa: F401  adds the service pages
 
 # ---------------------------------------------------------------- CONFIG
 DOMAIN = "brokendowninfrance.co.uk"
@@ -65,6 +66,8 @@ WHERE = [
     ("/broken-down-french-motorway/", "On a French motorway"),
     ("/motorhome-caravan-recovery-france/", "Motorhome or caravan"),
     ("/motorbike-broken-down-france/", "Motorbike"),
+    ("/van-recovery-france-to-uk/", "Van"),
+    ("/car-left-in-france/", "Already home, car in France"),
 ]
 
 SERVICE = {
@@ -102,6 +105,33 @@ def cta(big=True):
   <a class="btn wa" href="{wa()}">WhatsApp us</a>
   <button class="btn loc" type="button" data-wa="{WHATSAPP}">Send my location on WhatsApp</button>
 </div>'''
+
+
+def quote_form():
+    """Fills in a WhatsApp message on the visitor's phone. Nothing is stored or sent to the site."""
+    return f'''<h2 id="quote">Get your price on WhatsApp</h2>
+<form class="quote" action="https://wa.me/{WHATSAPP}" method="get" data-wa="{WHATSAPP}">
+  <label>Vehicle <input name="Vehicle" required placeholder="Make, model and year" autocomplete="off"></label>
+  <label>Where is it in France? <input name="Where" required placeholder="Town, garage or road" autocomplete="off"></label>
+  <label>UK postcode it's going to <input name="Going to" required placeholder="For example BN1 1AA" autocomplete="postal-code"></label>
+  <label>What state is it in? <select name="Condition"><option>Won't drive, but rolls and steers</option><option>Won't roll or steer</option><option>Accident damage</option><option>It still drives</option><option>Not sure</option></select></label>
+  <label>How many people need to get home? <select name="People to bring home"><option>None, just the vehicle</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+  <label>How soon? <select name="How soon"><option>As soon as possible</option><option>I can wait if it costs less</option></select></label>
+  <button class="btn wa" type="submit">Open WhatsApp with these details</button>
+  <p class="small">This writes the message for you. You can read it and add photos before you send it.</p>
+</form>'''
+
+
+# Real finished jobs only, newest first. The homepage section stays hidden until there are some.
+# ("Audi A4", "Lyon", "Leeds", "March 2027")
+JOBS = []
+
+
+def jobs_html():
+    if not JOBS:
+        return ""
+    return "<section><h2>Recently brought home</h2><ul>" + "".join(
+        f"<li><strong>{v}</strong>: collected in {a}, delivered to {z}, {when}</li>" for v, a, z, when in JOBS) + "</ul></section>"
 
 
 def page(path, title, description, h1, body, crumb=None, extra_schema=None, index=True, lead=""):
@@ -252,7 +282,7 @@ RATE_NIGHT = f"{N_LIGHT} instead of {D_LIGHT} for a lighter car, and {N_HEAVY} i
 
 
 def fill(text):
-    for k, v in {"[[CTA]]": cta(), "[[RATE_LINE]]": RATE_LINE, "[[D_LIGHT]]": D_LIGHT, "[[D_HEAVY]]": D_HEAVY, "[[RATE_NIGHT]]": RATE_NIGHT,
+    for k, v in {"[[CTA]]": cta(), "[[QUOTE]]": quote_form(), "[[INCLUDED]]": INCLUDED, "[[RATE_LINE]]": RATE_LINE, "[[D_LIGHT]]": D_LIGHT, "[[D_HEAVY]]": D_HEAVY, "[[RATE_NIGHT]]": RATE_NIGHT,
                  "[[INSURER_WARNING]]": guides.INSURER_WARNING}.items():
         text = text.replace(k, v)
     assert "[[" not in text, text[text.index("[["):][:60]
@@ -337,6 +367,18 @@ def build():
   <li><strong>To your door</strong><span>Delivered to your home or garage</span></li>
 </ul>
 <section>
+<h2>Which one is you?</h2>
+<div class="situ">
+  <a href="/breakdown-in-france/"><strong>I'm stuck in France now</strong><span>Who to call first, and what to do in the next ten minutes</span></a>
+  <a href="/car-left-in-france/"><strong>I'm home, the car isn't</strong><span>We collect it without you. Here's what we need</span></a>
+  <a href="/insurer-wont-bring-car-home-from-france/"><strong>My insurer said no</strong><span>Why it happens, what to ask, and how to get it home anyway</span></a>
+</div>
+</section>
+{jobs_html()}
+<section>
+{quote_form()}
+</section>
+<section>
 <h2>How France to UK recovery works</h2>
 {STEPS}
 <p>More detail: <a href="/how-it-works/">how our France to UK recovery works</a>.</p>
@@ -367,8 +409,16 @@ def build():
 <p><a href="/broken-down-french-motorway/">What to do after a breakdown on a French motorway</a></p>
 </section>
 <section>
-<h2>Cars, vans, motorhomes and caravans</h2>
-<p>We bring home cars, vans, motorbikes, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, whether they broke down, were in an accident or are stuck in a French garage, anywhere in mainland France. Send us photos on WhatsApp and we'll send the right truck.</p>
+<h2>Where we collect, and what</h2>
+<p>We collect anywhere in mainland France: the roadside, a French garage, a recovery yard after a motorway tow, a campsite, a hotel or a holiday home. It can be a non-runner or have accident damage. Send us photos and we'll send the right truck.</p>
+<ul class="regions">
+  <li><a href="/car-recovery-france-to-uk/">Cars</a></li>
+  <li><a href="/van-recovery-france-to-uk/">Vans</a></li>
+  <li><a href="/motorhome-caravan-recovery-france/">Motorhomes and caravans</a></li>
+  <li><a href="/motorbike-broken-down-france/">Motorbikes</a></li>
+  <li><a href="/electric-car-broken-down-france/">Electric cars</a></li>
+  <li><a href="/classic-sports-car-recovery-france/">Classic and sports cars</a></li>
+</ul>
 </section>
 <section>
 <h2>Help for where you are now</h2>
@@ -439,6 +489,7 @@ def build():
   <li><strong>Passengers:</strong> we can bring you home with the vehicle, or the vehicle on its own.</li>
   <li><strong>Speed:</strong> a dedicated truck is fastest; sharing a load home can cost less.</li>
 </ul>
+{quote_form()}
 <h2>What do other people pay?</h2>
 <p>As a guide, the RAC put the average cost of bringing a vehicle back to the UK from Europe at {guides.src("rac_data", "£1,507 in 2025")}, and describes France as one of the cheaper countries. That's an average, not our price. A small car from Calais and a large motorhome from Nice are very different jobs.</p>
 <h2>What isn't in our price</h2>
@@ -796,6 +847,8 @@ def build():
 <h2>If you're stuck now</h2>
 <p>Start with <a href="/breakdown-in-france/">what to do and who to call</a>. On a motorway, read <a href="/broken-down-french-motorway/">the motorway rules and {TARIFF_YEAR} prices</a>.</p>
 {cta()}
+<h2>Our recovery services</h2>
+{listing("service")}
 <h2>Guides by problem</h2>
 {listing("guide")}
 <ul><li><a href="/no-european-breakdown-cover/"><strong>No European cover</strong></a><br>What to check first, and what you'll have to pay for.</li>
