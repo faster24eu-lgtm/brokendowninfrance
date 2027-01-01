@@ -11,6 +11,7 @@ import shutil
 from datetime import date
 
 import guides
+import places  # noqa: F401  adds town, road and problem pages to guides.GUIDES
 
 # ---------------------------------------------------------------- CONFIG
 DOMAIN = "brokendowninfrance.co.uk"
@@ -251,7 +252,7 @@ RATE_NIGHT = f"{N_LIGHT} instead of {D_LIGHT} for a lighter car, and {N_HEAVY} i
 
 
 def fill(text):
-    for k, v in {"[[CTA]]": cta(), "[[RATE_LINE]]": RATE_LINE, "[[RATE_NIGHT]]": RATE_NIGHT,
+    for k, v in {"[[CTA]]": cta(), "[[RATE_LINE]]": RATE_LINE, "[[D_LIGHT]]": D_LIGHT, "[[D_HEAVY]]": D_HEAVY, "[[RATE_NIGHT]]": RATE_NIGHT,
                  "[[INSURER_WARNING]]": guides.INSURER_WARNING}.items():
         text = text.replace(k, v)
     assert "[[" not in text, text[text.index("[["):][:60]
@@ -259,11 +260,44 @@ def fill(text):
 
 
 def related(path):
-    """Links to other guides, so no page is a dead end."""
-    picks = [g for g in guides.GUIDES if g["path"] != path and g["kind"] == "guide"]
-    i = sum(map(ord, path)) % len(picks)
-    picks = (picks[i:] + picks[:i])[:3]
+    """Links to other pages, so no page is a dead end."""
+    me = next(g for g in guides.GUIDES if g["path"] == path)
+
+    def pick(kind, n):
+        every = [g for g in guides.GUIDES if g["kind"] == kind]
+        others = [g for g in every if g["path"] != path]
+        i = every.index(me) if me in every else sum(map(ord, path)) % len(others)
+        return (others[i:] + others[:i])[:n]
+
+    if me["kind"] in ("town", "road"):
+        nearby = [next(g for g in guides.GUIDES if g["path"] == p) for p in NEARBY[path]]
+        picks = nearby + pick("guide", 1)
+    else:
+        picks = pick("guide", 3)
     return "<h2>Read next</h2><ul>" + "".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a>: {g["blurb"]}</li>' for g in picks) + "</ul>"
+
+
+# Real neighbours, so the links help someone on that road.
+NEARBY = {
+    "/broken-down-boulogne-le-touquet/": ["/a16-breakdown/", "/broken-down-lille/"],
+    "/broken-down-lille/": ["/broken-down-arras/", "/a26-breakdown/"],
+    "/broken-down-arras/": ["/a26-breakdown/", "/broken-down-lille/"],
+    "/broken-down-reims/": ["/a26-breakdown/", "/broken-down-troyes/"],
+    "/broken-down-troyes/": ["/broken-down-reims/", "/broken-down-dijon-beaune/"],
+    "/broken-down-rouen/": ["/broken-down-normandy-brittany/", "/broken-down-le-mans/"],
+    "/broken-down-caen-bayeux/": ["/broken-down-cherbourg/", "/broken-down-normandy-brittany/"],
+    "/broken-down-cherbourg/": ["/broken-down-caen-bayeux/", "/broken-down-normandy-brittany/"],
+    "/broken-down-saint-malo/": ["/broken-down-normandy-brittany/", "/broken-down-caen-bayeux/"],
+    "/broken-down-le-mans/": ["/broken-down-tours/", "/broken-down-rouen/"],
+    "/broken-down-tours/": ["/a10-breakdown/", "/broken-down-le-mans/"],
+    "/broken-down-dijon-beaune/": ["/a6-a7-breakdown/", "/broken-down-lyon/"],
+    "/broken-down-lyon/": ["/a6-a7-breakdown/", "/broken-down-french-alps/"],
+    "/broken-down-nice-cannes/": ["/broken-down-south-of-france/", "/a6-a7-breakdown/"],
+    "/a26-breakdown/": ["/broken-down-reims/", "/broken-down-arras/"],
+    "/a16-breakdown/": ["/broken-down-boulogne-le-touquet/", "/broken-down-rouen/"],
+    "/a10-breakdown/": ["/broken-down-tours/", "/broken-down-bordeaux-dordogne/"],
+    "/a6-a7-breakdown/": ["/broken-down-lyon/", "/broken-down-south-of-france/"],
+}
 
 
 def build():
@@ -343,9 +377,14 @@ def build():
   <li><a href="/car-stuck-in-french-garage/">Car in a French garage</a>: storage fees, quotes and getting it released</li>
   <li><a href="/accident-in-france-uk-car/">Had an accident</a>: the French form, and when not to sign it</li>
   <li><a href="/repair-in-france-or-bring-car-home/">Not sure whether to repair it</a>: a simple way to compare the costs</li>
+  <li><a href="/car-impounded-in-france/">Car towed away or impounded</a>: how to get it back</li>
   <li><a href="/french-breakdown-phrases/">Don't speak French</a>: phrases to show the driver or garage</li>
 </ul>
 <p><a href="/guides/">All our guides</a></p>
+</section>
+<section>
+<h2>Help by town and motorway</h2>
+<ul class="regions">{"".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a></li>' for g in guides.GUIDES if g["kind"] in ("road", "town"))}</ul>
 </section>
 <section>
 <h2>Questions people ask before they call</h2>
@@ -442,7 +481,7 @@ def build():
         "Broken Down in France With No European Cover? Get Home",
         "No European breakdown cover? We bring you and your car home from France for one fixed price. No membership, no claim to wait on. English-speaking, 24/7.",
         "Broken down in France with no European cover?",
-        f'''<p>You can still get home. Having no cover means you choose who helps and you pay for it yourself, so the main thing is to keep control of the costs.</p>
+        places.short("check your car insurance and bank account for hidden cover first. If you really have none, get the car somewhere safe, agree every price before work starts, and compare a local repair with bringing it home.") + f'''<p>You can still get home. Having no cover means you choose who helps and you pay for it yourself, so the main thing is to keep control of the costs.</p>
 {cta()}
 <h2>First, make sure you really have no cover</h2>
 <p>It takes ten minutes, and it could save you the whole bill. Check these before you pay for anything beyond the first tow:</p>
@@ -636,7 +675,7 @@ def build():
         "Broken Down on a French Motorway? What to Do in 2027",
         "Broken down on a French autoroute? Who tows you, the 2027 government-set prices, where your car goes, and how to get it home to the UK. English team 24/7.",
         "Broken down on a French motorway: what to do",
-        f'''<p>On French motorways the rules are different from the UK. Here's what happens, what it costs in {TARIFF_YEAR}, and how to get your vehicle home.</p>
+        places.short(f"use the orange phone or dial 112. You can't choose who tows you. In {TARIFF_YEAR} it costs {D_LIGHT} or {D_HEAVY} on a weekday, or {N_LIGHT} or {N_HEAVY} at night, at weekends and on bank holidays.") + f'''<p>On French motorways the rules are different from the UK. Here's what happens, what it costs in {TARIFF_YEAR}, and how to get your vehicle home.</p>
 {cta()}
 <h2>1. Get safe first</h2>
 <ul>
@@ -761,6 +800,10 @@ def build():
 {listing("guide")}
 <ul><li><a href="/no-european-breakdown-cover/"><strong>No European cover</strong></a><br>What to check first, and what you'll have to pay for.</li>
 <li><a href="/motorhome-caravan-recovery-france/"><strong>Motorhomes and caravans</strong></a><br>The sizes we need, pets, and what to do with the caravan.</li></ul>
+<h2>Help by motorway</h2>
+{listing("road")}
+<h2>Help by town</h2>
+{listing("town")}
 <h2>Help by area</h2>
 {listing("area")}
 <ul><li><a href="/broken-down-calais-dunkirk/"><strong>Calais and Dunkirk</strong></a><br>When you nearly made it to the boat.</li>

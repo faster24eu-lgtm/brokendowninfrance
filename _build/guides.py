@@ -453,9 +453,9 @@ guide(
 <p>In Normandy, the A13 from Paris to Caen is a toll motorway with its own recovery service, while the A84 from Caen to Rennes is free.</p>
 <h2>Where we collect</h2>
 <ul>
-  <li>The D-Day beaches, Bayeux, Caen and the Cotentin peninsula</li>
-  <li>Mont-Saint-Michel, Saint-Malo and Dinan</li>
-  <li>Rouen, Étretat, Honfleur and Deauville</li>
+  <li>The D-Day beaches, <a href="/broken-down-caen-bayeux/">Bayeux and Caen</a>, and <a href="/broken-down-cherbourg/">Cherbourg and the Cotentin</a></li>
+  <li>Mont-Saint-Michel, and <a href="/broken-down-saint-malo/">Saint-Malo and Dinan</a></li>
+  <li><a href="/broken-down-rouen/">Rouen</a>, Étretat, Honfleur and Deauville</li>
   <li>Rennes, the Gulf of Morbihan, Quimper and Finistère</li>
   <li>Campsites, gîtes and garages in between</li>
 </ul>
@@ -502,7 +502,7 @@ guide(
 <p>The UK government warns that {src("fcdo", "the wildfire risk is highest in the south")}, mostly along the Mediterranean coast in hot, dry weather. Don't pull over onto dry grass, as a hot exhaust can set it alight. Roads can also close at short notice, which can delay a collection.</p>
 <h2>Where we collect</h2>
 <ul>
-  <li>Nice, Cannes, Antibes, Saint-Tropez and the Var</li>
+  <li><a href="/broken-down-nice-cannes/">Nice, Cannes</a>, Antibes, Saint-Tropez and the Var</li>
   <li>Marseille, Aix-en-Provence, Avignon and the Luberon</li>
   <li>Montpellier, Nîmes, Béziers, Narbonne and Carcassonne</li>
   <li>Perpignan and the road to Spain</li>
