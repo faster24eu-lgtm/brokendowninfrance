@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2027-01-01",
-  "hash": "e1727bb3e83a0779"
+  "hash": "a2e6a6d900e1797c"
  },
  "/404": {
   "date": "2027-01-01",
@@ -9,23 +9,27 @@
  },
  "/a10-breakdown/": {
   "date": "2027-01-01",
-  "hash": "fb57dd7e6c7871ba"
+  "hash": "698a7293705ba830"
  },
  "/a16-breakdown/": {
   "date": "2027-01-01",
-  "hash": "13940a8bf056448b"
+  "hash": "d41656a4bbbd8eeb"
  },
  "/a26-breakdown/": {
   "date": "2027-01-01",
-  "hash": "61b664a7d41d475d"
+  "hash": "919c9827c3829495"
  },
  "/a6-a7-breakdown/": {
   "date": "2027-01-01",
-  "hash": "37bf0e24fcc90785"
+  "hash": "3a8fb7fb50117d98"
  },
  "/accident-in-france-uk-car/": {
   "date": "2027-01-01",
   "hash": "72e91d03cde3d227"
+ },
+ "/breakdown-cover-france/": {
+  "date": "2027-01-01",
+  "hash": "fcc5ea5e88e73052"
  },
  "/breakdown-in-france/": {
   "date": "2027-01-01",
@@ -33,19 +37,19 @@
  },
  "/broken-down-arras/": {
   "date": "2027-01-01",
-  "hash": "3fc21b32c38c18ad"
+  "hash": "d7ea590f25d13e2b"
  },
  "/broken-down-bordeaux-dordogne/": {
   "date": "2027-01-01",
-  "hash": "f2faf123a3072137"
+  "hash": "ce6d06c0838c093c"
  },
  "/broken-down-boulogne-le-touquet/": {
   "date": "2027-01-01",
-  "hash": "4558c2a5df93acd2"
+  "hash": "4f02374b389827c1"
  },
  "/broken-down-caen-bayeux/": {
   "date": "2027-01-01",
-  "hash": "8e5341af1b305572"
+  "hash": "bef7593e1a0d81f0"
  },
  "/broken-down-calais-dunkirk/": {
   "date": "2027-01-01",
@@ -53,15 +57,15 @@
  },
  "/broken-down-cherbourg/": {
   "date": "2027-01-01",
-  "hash": "a5268f31e712b005"
+  "hash": "3343c3f14f474e89"
  },
  "/broken-down-dijon-beaune/": {
   "date": "2027-01-01",
-  "hash": "769042b143ac7e8f"
+  "hash": "9cd0aa54ea16dd3d"
  },
  "/broken-down-french-alps/": {
   "date": "2027-01-01",
-  "hash": "c7637d579783b1d0"
+  "hash": "9f33581c287563c4"
  },
  "/broken-down-french-motorway/": {
   "date": "2027-01-01",
@@ -69,23 +73,23 @@
  },
  "/broken-down-le-mans/": {
   "date": "2027-01-01",
-  "hash": "b1dfbda529d79aea"
+  "hash": "852cb6b8307f90d5"
  },
  "/broken-down-lille/": {
   "date": "2027-01-01",
-  "hash": "e52cdeb244434e17"
+  "hash": "5a31e6d0ea2514fa"
  },
  "/broken-down-lyon/": {
   "date": "2027-01-01",
-  "hash": "b133514f43103b7d"
+  "hash": "feda72c1146ef7d9"
  },
  "/broken-down-nice-cannes/": {
   "date": "2027-01-01",
-  "hash": "18101fb7d97cdfdf"
+  "hash": "a25bd85643fcb22a"
  },
  "/broken-down-normandy-brittany/": {
   "date": "2027-01-01",
-  "hash": "9a8a937a40d6f13d"
+  "hash": "3165671e49a2c507"
  },
  "/broken-down-paris/": {
   "date": "2027-01-01",
@@ -93,27 +97,27 @@
  },
  "/broken-down-reims/": {
   "date": "2027-01-01",
-  "hash": "2e79e492320e0e6f"
+  "hash": "f472c4e4673fa2e6"
  },
  "/broken-down-rouen/": {
   "date": "2027-01-01",
-  "hash": "1cc5b24e563e8071"
+  "hash": "f4d661be43e56d6f"
  },
  "/broken-down-saint-malo/": {
   "date": "2027-01-01",
-  "hash": "eb693d91d1eb0b55"
+  "hash": "d31763216766c14d"
  },
  "/broken-down-south-of-france/": {
   "date": "2027-01-01",
-  "hash": "1d779a0392f38a2b"
+  "hash": "d8f73011f1eceb87"
  },
  "/broken-down-tours/": {
   "date": "2027-01-01",
-  "hash": "8dfbd45ccdf6b95e"
+  "hash": "dcd407805519b919"
  },
  "/broken-down-troyes/": {
   "date": "2027-01-01",
-  "hash": "d8bcc86d0873cf38"
+  "hash": "3fbd58a6035c2a36"
  },
  "/car-impounded-in-france/": {
   "date": "2027-01-01",
@@ -121,11 +125,11 @@
  },
  "/car-left-in-france/": {
   "date": "2027-01-01",
-  "hash": "b5010b256186b11f"
+  "hash": "7b60d3a17a19e08a"
  },
  "/car-recovery-france-to-uk/": {
   "date": "2027-01-01",
-  "hash": "aa3f0dec846be4fa"
+  "hash": "bc4850ce1a6f7dbd"
  },
  "/car-stuck-in-french-garage/": {
   "date": "2027-01-01",
@@ -133,15 +137,15 @@
  },
  "/classic-sports-car-recovery-france/": {
   "date": "2027-01-01",
-  "hash": "4bd5808429774a69"
+  "hash": "33d7786a0cc7210c"
  },
  "/electric-car-broken-down-france/": {
   "date": "2027-01-01",
-  "hash": "66fc914596d1835e"
+  "hash": "0ce18138f4064c45"
  },
  "/faq/": {
   "date": "2027-01-01",
-  "hash": "10c9b1d2e2dfd3b4"
+  "hash": "4baec2e0a77101f1"
  },
  "/french-breakdown-phrases/": {
   "date": "2027-01-01",
@@ -149,7 +153,7 @@
  },
  "/guides/": {
   "date": "2027-01-01",
-  "hash": "617853201cd53ae0"
+  "hash": "0308429375845d37"
  },
  "/how-it-works/": {
   "date": "2027-01-01",
@@ -161,7 +165,7 @@
  },
  "/lost-car-keys-in-france/": {
   "date": "2027-01-01",
-  "hash": "e22c8e68944ba556"
+  "hash": "8b0c3ab72f84d306"
  },
  "/motorbike-broken-down-france/": {
   "date": "2027-01-01",
@@ -173,7 +177,7 @@
  },
  "/no-european-breakdown-cover/": {
   "date": "2027-01-01",
-  "hash": "2e799354b0ff42cf"
+  "hash": "eba54c3193a21583"
  },
  "/price-guide/": {
   "date": "2027-01-01",
@@ -185,7 +189,7 @@
  },
  "/van-recovery-france-to-uk/": {
   "date": "2027-01-01",
-  "hash": "bf788309cb8f4e48"
+  "hash": "243b0099d3d61652"
  },
  "/vehicle-repatriation-france-to-uk/": {
   "date": "2027-01-01",
@@ -193,6 +197,6 @@
  },
  "/wrong-fuel-in-france/": {
   "date": "2027-01-01",
-  "hash": "4473a2e04e609772"
+  "hash": "48ffecc1258246ee"
  }
 }

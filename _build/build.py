@@ -113,7 +113,7 @@ ASSET_V = hashlib.md5(b"".join(open(os.path.join(HERE, "assets", f), "rb").read(
 
 def motorway_panel():
     """Opens from the "On a motorway?" buttons on every page (locate.js). Without JavaScript they link to the guide."""
-    return f'''<a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a>
+    return f'''<aside aria-label="Motorway help"><a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a></aside>
 <dialog id="mw" class="mw" aria-labelledby="mw-h">
   <button class="mw-x" type="button" aria-label="Close">×</button>
   <p class="mw-h" id="mw-h">On a French motorway? Do this first</p>
@@ -232,9 +232,8 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
 <meta name="theme-color" content="#0e1626">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="preload" href="/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517785509"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-18517785509');</script>
@@ -279,10 +278,10 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
   </div>
   <p class="wrap small">© {TODAY.year} {BRAND}. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
-<div class="sticky">
+<aside class="sticky" aria-label="Contact us">
   <a class="btn wa" href="{wa()}">WhatsApp</a>
   <a class="btn call" href="tel:{PHONE_TEL}">Call 24/7</a>
-<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></div>
+<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></aside>
 {motorway_panel()}
 </body>
 </html>
@@ -433,7 +432,7 @@ def build():
 <h2>Call us, or wait for your insurer?</h2>
 <p>If you have European breakdown cover, your insurer may bring the car home. Here's how that compares.</p>
 <table class="compare">
-<thead><tr><th></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
+<thead><tr><th><span class="vh">Topic</span></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
 <tbody>
 <tr><td>When it moves</td><td>Once the claim is approved; it can take weeks</td><td>As soon as you book</td></tr>
 <tr><td>European cover needed?</td><td>Yes</td><td>No</td></tr>
@@ -457,7 +456,6 @@ def build():
   <li>Towing you off a motorway. By law, only the approved company can</li>
   <li>Repairs. We bring the vehicle home to a garage you trust</li>
   <li>Breakdown cover. We're not an insurer, so you pay us directly</li>
-  <li>Corsica. We cover mainland France</li>
 </ul>
 </div>
 </div>
@@ -591,9 +589,9 @@ def build():
     ])
     page(
         "/no-european-breakdown-cover/",
-        "Broken Down in France With No European Cover? Get Home",
-        "No European breakdown cover? We bring you and your car home from France for one fixed price. No membership, no claim to wait on. English-speaking, 24/7.",
-        "Broken down in France with no European cover?",
+        "Broken Down in France, No Cover? How to Get Home",
+        "Broken down in France with no cover? We bring you and your car home for one fixed price. No membership, no claim to wait on. English-speaking, 24/7.",
+        "Broken down in France, no cover? Here's what to do",
         places.short("check your car insurance and bank account for hidden cover first. If you really have none, get the car somewhere safe, agree every price before work starts, and compare a local repair with bringing it home.") + f'''<p>You can still get home. Having no cover means you choose who helps and you pay for it yourself, so the main thing is to keep control of the costs.</p>
 {cta()}
 <h2>First, make sure you really have no cover</h2>
@@ -605,7 +603,7 @@ def build():
   <li><strong>Your UK breakdown policy.</strong> Basic cover usually stops at the Channel, but yours may have a European add-on.</li>
   <li><strong>Your travel insurance.</strong> It's less likely to cover the car, but it may pay for hotels or changed tickets.</li>
 </ul>
-<p>It's too late to buy a policy now. Breakdown cover only works for breakdowns that happen after you've bought it.</p>
+<p>It's too late to buy a policy now. The AA, for example, says its European cover <a href="https://www.theaa.com/european-breakdown-cover" rel="nofollow">can only be bought before you leave the UK</a>. For next time, here's <a href="/breakdown-cover-france/">what breakdown cover for France does and doesn't do</a>.</p>
 <h2>What to do right now</h2>
 <ol class="steps">
   <li><strong>Get safe.</strong> Vests on, out on the right-hand side, everyone behind the barrier or well away from the road.</li>
@@ -948,7 +946,7 @@ def build():
         "France to UK Car Recovery: Questions Answered",
         "Answers about bringing a broken-down car home from France: cost, timing, insurance, passengers, motorhomes and French motorway breakdowns.",
         "France to UK recovery: questions answered",
-        faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, the <a href="/price-guide/">price guide</a> and <a href="/guides/">all our guides</a>.</p>' + cta(),
+        '<h2>Before you call</h2>' + faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, the <a href="/price-guide/">price guide</a> and <a href="/guides/">all our guides</a>.</p>' + cta(),
         crumb="FAQ", extra_schema=[faq_schema],
     )
 

@@ -21,13 +21,12 @@
 <meta name="theme-color" content="#0e1626">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=10a5bb97">
+<link rel="preload" href="/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=0ef13a77">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517785509"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18517785509');</script>
-<script src="/locate.js?v=10a5bb97" defer></script>
+<script src="/locate.js?v=0ef13a77" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "serviceType": "Vehicle recovery and repatriation from France to the UK", "provider": {"@type": "Organization", "name": "Faster Recovery – France to UK", "url": "https://www.brokendowninfrance.co.uk/", "telephone": "+33 7 59 08 70 53"}, "areaServed": [{"@type": "Country", "name": "France"}, {"@type": "Country", "name": "United Kingdom"}], "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": "+33 7 59 08 70 53", "contactType": "customer service", "availableLanguage": "English", "hoursAvailable": "Mo-Su 00:00-23:59"}}, "url": "https://www.brokendowninfrance.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Faster Recovery – France to UK", "url": "https://www.brokendowninfrance.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How quickly can you collect my vehicle?", "acceptedAnswer": {"@type": "Answer", "text": "We arrange a local recovery truck as soon as you book. Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timing when you book."}}, {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "One fixed price for the whole job: collection in France, the Channel crossing, tolls, paperwork and delivery to your UK address. You get it on the phone before anything is booked."}}, {"@type": "Question", "name": "I have European breakdown cover. Can I still use you?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but ring your insurer first. Most only pay for help they arranged or approved, so get their agreement in writing if you want to claim. We'll give you an itemised invoice."}}, {"@type": "Question", "name": "Can you bring us home as well?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us how many people are with you and we'll plan the trip home for everyone."}}]}</script>
@@ -114,7 +113,7 @@
 <h2>Call us, or wait for your insurer?</h2>
 <p>If you have European breakdown cover, your insurer may bring the car home. Here's how that compares.</p>
 <table class="compare">
-<thead><tr><th></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
+<thead><tr><th><span class="vh">Topic</span></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
 <tbody>
 <tr><td>When it moves</td><td>Once the claim is approved; it can take weeks</td><td>As soon as you book</td></tr>
 <tr><td>European cover needed?</td><td>Yes</td><td>No</td></tr>
@@ -145,7 +144,6 @@
   <li>Towing you off a motorway. By law, only the approved company can</li>
   <li>Repairs. We bring the vehicle home to a garage you trust</li>
   <li>Breakdown cover. We're not an insurer, so you pay us directly</li>
-  <li>Corsica. We cover mainland France</li>
 </ul>
 </div>
 </div>
@@ -221,11 +219,11 @@
   </div>
   <p class="wrap small">© 2027 Faster Recovery. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
-<div class="sticky">
+<aside class="sticky" aria-label="Contact us">
   <a class="btn wa" href="https://wa.me/33759087053?text=Hi%2C%20I%27ve%20broken%20down%20in%20France.%20Vehicle%3A%20...%20Location%3A%20...%20People%20with%20me%3A%20...%20UK%20postcode%3A%20...">WhatsApp</a>
   <a class="btn call" href="tel:+33759087053">Call 24/7</a>
-<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></div>
-<a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a>
+<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></aside>
+<aside aria-label="Motorway help"><a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a></aside>
 <dialog id="mw" class="mw" aria-labelledby="mw-h">
   <button class="mw-x" type="button" aria-label="Close">×</button>
   <p class="mw-h" id="mw-h">On a French motorway? Do this first</p>

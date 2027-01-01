@@ -1,3 +1,8 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600 700;font-display:swap;src:url(/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/barlow-condensed-700.woff2) format("woff2")}
 /* Faster Recovery: France to UK. A French motorway at night: blue road signs with white lettering,
    red motorway numbers, red call buttons, and recovery-truck amber for accents. */
 :root{
@@ -285,3 +290,5 @@ footer{background:var(--night)}
 .hero-cta .btn.wa{font-size:21px}
 .sticky .btn,.mw .btn{gap:6px}
 @media(max-width:759px){.sticky .btn.wa{flex:1.25}.mw .btn{font-size:16px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+th a{color:#fff}

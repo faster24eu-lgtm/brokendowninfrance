@@ -20,13 +20,12 @@
 <meta name="theme-color" content="#0e1626">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=10a5bb97">
+<link rel="preload" href="/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=0ef13a77">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517785509"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18517785509');</script>
-<script src="/locate.js?v=10a5bb97" defer></script>
+<script src="/locate.js?v=0ef13a77" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "serviceType": "Vehicle recovery and repatriation from France to the UK", "provider": {"@type": "Organization", "name": "Faster Recovery – France to UK", "url": "https://www.brokendowninfrance.co.uk/", "telephone": "+33 7 59 08 70 53"}, "areaServed": [{"@type": "Country", "name": "France"}, {"@type": "Country", "name": "United Kingdom"}], "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": "+33 7 59 08 70 53", "contactType": "customer service", "availableLanguage": "English", "hoursAvailable": "Mo-Su 00:00-23:59"}}, "url": "https://www.brokendowninfrance.co.uk/repair-in-france-or-bring-car-home/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brokendowninfrance.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Repair or bring home", "item": "https://www.brokendowninfrance.co.uk/repair-in-france-or-bring-car-home/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it cheaper to repair a car in France or the UK?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the job. Small repairs are usually cheaper on the spot, because you avoid transport. For big jobs, add up hotels, storage and a hire car before you compare."}}, {"@type": "Question", "name": "Can I sell my broken-down car in France?", "acceptedAnswer": {"@type": "Answer", "text": "You can sell it to a French trader, but get a written receipt and tell DVLA you've sold it abroad. A French buyer can't simply drive it on your UK plates."}}, {"@type": "Question", "name": "Do I pay UK tax on repairs done in France?", "acceptedAnswer": {"@type": "Answer", "text": "You pay French VAT as part of the garage's bill. HMRC's relief for returning goods allows work done to keep the vehicle in working order, but not upgrades that raise its value."}}]}</script>
@@ -109,11 +108,11 @@
   </div>
   <p class="wrap small">© 2027 Faster Recovery. Roadside recovery in France is carried out by vetted local partners; we arrange the transport home to the UK.</p>
 </footer>
-<div class="sticky">
+<aside class="sticky" aria-label="Contact us">
   <a class="btn wa" href="https://wa.me/33759087053?text=Hi%2C%20I%27ve%20broken%20down%20in%20France.%20Vehicle%3A%20...%20Location%3A%20...%20People%20with%20me%3A%20...%20UK%20postcode%3A%20...">WhatsApp</a>
   <a class="btn call" href="tel:+33759087053">Call 24/7</a>
-<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></div>
-<a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a>
+<a class="btn sos" href="/broken-down-french-motorway/" data-mw>Motorway?</a></aside>
+<aside aria-label="Motorway help"><a class="mw-tab" href="/broken-down-french-motorway/" data-mw><span class="rd">A</span> On a motorway?</a></aside>
 <dialog id="mw" class="mw" aria-labelledby="mw-h">
   <button class="mw-x" type="button" aria-label="Close">×</button>
   <p class="mw-h" id="mw-h">On a French motorway? Do this first</p>

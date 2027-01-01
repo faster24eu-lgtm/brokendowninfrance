@@ -35,7 +35,7 @@ guide("/car-recovery-france-to-uk/", "Car recovery France to UK",
 </ol>
 <h2>Two ways to bring it home</h2>
 <table>
-<thead><tr><th></th><th>Its own truck</th><th>Shared load</th></tr></thead>
+<thead><tr><th><span class="vh">Topic</span></th><th>Its own truck</th><th>Shared load</th></tr></thead>
 <tbody>
 <tr><td>Speed</td><td>The fastest way</td><td>Slower, as it waits for other vehicles going the same way</td></tr>
 <tr><td>Cost</td><td>Higher</td><td>Can be lower</td></tr>
@@ -94,7 +94,7 @@ guide("/van-recovery-france-to-uk/", "Van recovery",
       + '''[[CTA]]
 <h2>Three numbers to send us</h2>
 <table>
-<thead><tr><th></th><th>Where to find it</th><th>Why we ask</th></tr></thead>
+<thead><tr><th><span class="vh">Topic</span></th><th>Where to find it</th><th>Why we ask</th></tr></thead>
 <tbody>
 <tr><td>Length and height, such as L3H2</td><td>Handbook, or tape measure. Add the roof rack and ladders</td><td>Some vans are too tall for a normal car transporter</td></tr>
 <tr><td>Maximum weight</td><td>V5C box F.1, or the plate inside the door</td><td>Over 3.5 tonnes needs a bigger truck</td></tr>
@@ -153,3 +153,53 @@ guide("/classic-sports-car-recovery-france/", "Classic and sports cars",
        ("Can you collect a car with no road tax or MOT, such as an older classic?", "Yes, because it travels on a truck. Tell us if it's registered in the UK and send a photo of the V5C."),
        ("Should I have it repaired in France?", "For a small fault, yes. For engine or bodywork on a rare car, many owners prefer a specialist they know at home.")],
       kind="service", blurb="Loading a low or valuable car without damage.")
+
+SRC["aa_cover"] = "https://www.theaa.com/european-breakdown-cover"
+SRC["rac_cover"] = "https://www.rac.co.uk/breakdown-cover/european-breakdown-cover"
+
+guide("/breakdown-cover-france/", "Breakdown cover for France",
+      "Breakdown Cover France: Will It Bring Your Car Home?",
+      "What breakdown cover in France pays for, and when it won't bring your car home. Real AA and RAC limits, five questions to ask, and what to do with no cover.",
+      "Breakdown cover in France: what it does and doesn't do",
+      short("good cover pays for the tow, the garage visit and your hotel. Getting the car back to the UK is where policies differ most, so check that part before you travel. You can't buy it once you've broken down.")
+      + '''<p>We don't sell breakdown cover, and we're not paid to recommend any. We bring home cars that aren't covered, or that an insurer won't bring back, so this page is about the gaps we think you should know.</p>
+<h2>What two big providers say</h2>
+<p>These figures come from the AA's and RAC's own pages, checked in January 2027. Prices and limits change, so read the policy itself before you buy.</p>
+<table>
+<thead><tr><th>What's covered</th><th>'''+src("aa_cover","AA")+'''</th><th>'''+src("rac_cover","RAC")+'''</th></tr></thead>
+<tbody>
+<tr><td>Help at the roadside or a tow to a garage</td><td>Yes, by a local agent</td><td>Yes, by a local garage</td></tr>
+<tr><td>Garage labour and parts</td><td>Optional extra, up to £500</td><td>Labour only: £150, or £1,000 on the top level, if it's fixed within 7 working hours</td></tr>
+<tr><td>Hotels</td><td>Up to £500</td><td>Up to £500 instead of travel costs, or £1,200 as well as travel on the top level</td></tr>
+<tr><td>Other travel, such as a hire car</td><td>Up to £1,500</td><td>Up to £1,500, or £3,000 on the top level</td></tr>
+<tr><td>Bringing the car home</td><td>Included, within the policy's rules</td><td>Only if it's not "beyond economical repair", and up to its market value</td></tr>
+<tr><td>Can you buy it after breaking down?</td><td>No</td><td>No, it has to start before the breakdown</td></tr>
+</tbody>
+</table>
+<h2>The catch with older cars</h2>
+<p>"Beyond economical repair" means the repair would cost more than the car is worth. On an older car that doesn't take much. A £3,000 car with a £3,500 gearbox problem can be left in France, even though you have cover and the car means a lot to you. The insurer helps you get home, and the car becomes yours to sort out.</p>
+<p>So before you travel, look up what your car is really worth. If it's a low figure, ask the insurer what happens to the car in that case.</p>
+<h2>Five questions to ask before you buy</h2>
+<ol class="steps">
+  <li><strong>Will you bring my car home if the repair costs more than it's worth?</strong> If not, ask who pays to move or scrap it.</li>
+  <li><strong>Who decides whether it's repaired in France or brought home?</strong> Usually it's the insurer.</li>
+  <li><strong>Is there an age, weight or length limit?</strong> This matters for older cars, motorhomes, large vans and anything you tow.</li>
+  <li><strong>How many claims can I make on one trip?</strong> Some levels allow only one.</li>
+  <li><strong>How long can I be away?</strong> Long trips often go over the limit for a single trip.</li>
+</ol>
+<h2>What no policy changes</h2>
+<p>On a French motorway, your insurer can't send its own truck. You still use the orange phone or dial 112, and the approved company tows you off. You may have to pay there and claim it back, so keep the invoice. <a href="/broken-down-french-motorway/">How motorway tows work, and the 2027 prices</a>.</p>
+<h2>Cover you may already have</h2>
+<p>Look before you buy twice. Some bank accounts, new-car warranties, main dealer services and car insurance policies include help in Europe. Check that it covers France, your vehicle, and bringing the car back, not just a tow.</p>
+<h2>Broken down already?</h2>
+<ul>
+  <li><strong>With cover:</strong> ring your insurer first, as most only pay for help they've arranged. If they refuse to bring the car back, <a href="/insurer-wont-bring-car-home-from-france/">here's what to ask</a>.</li>
+  <li><strong>Without cover:</strong> you can still get home. <a href="/no-european-breakdown-cover/">What to do with no cover in France</a>.</li>
+  <li><strong>Either way:</strong> we can give you one fixed price to bring it to your door.</li>
+</ul>
+[[CTA]]''',
+      [("Do I need breakdown cover to drive in France?", "No, the law doesn't require it. You do need car insurance. Without breakdown cover you pay for any tow, garage work and the trip home yourself."),
+       ("Does UK breakdown cover work in France?", "Not usually. Most UK policies stop at the Channel unless you add European cover. Check your documents or ring and ask."),
+       ("Can I buy cover once I've broken down?", "No. Both the AA and RAC say it has to be bought before the breakdown, and the AA says before you leave the UK."),
+       ("Will breakdown cover bring my car back to the UK?", "Often, but not always. Many policies won't if the repair costs more than the car is worth, or if it can be repaired in France in time.")],
+      kind="guide", blurb="What it pays for, the catch with older cars, and five questions to ask.")
