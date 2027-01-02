@@ -15,7 +15,7 @@
 
   // Quote form: turns the answers into a WhatsApp message. Nothing is stored.
   document.addEventListener("submit", function (e) {
-    var f = e.target.closest("form.quote");
+    var f = e.target.closest("form.quote[data-wa]");
     if (!f) return;
     e.preventDefault();
     var lines = ["Hi, I need a price to bring a vehicle home from France."];

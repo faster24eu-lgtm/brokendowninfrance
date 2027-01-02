@@ -91,7 +91,7 @@ guide(
 guide(
     "/car-stuck-in-french-garage/", "Car in a French garage",
     "Car Stuck in a French Garage? Your Rights and Next Steps",
-    "UK car stuck in a French garage? What they can charge, when storage fees start, how to stop unwanted repairs, and how to get the car released and home.",
+    "UK car stuck in a French garage? What they can charge, how to stop unwanted repairs, a free tool to write to them in French, and how to get the car home.",
     "Is your car stuck in a French garage?",
     f'''<p>Act early. French garages can charge for storage, and they can keep the car until their bill is paid. A few clear messages in the first day or two will save you money.</p>
 [[CTA]]
@@ -117,9 +117,10 @@ guide(
 </table>
 <p class="small">Source: {src("inc", "French National Consumer Institute (INC)")}, in French.</p>
 <h2>Be careful what you sign</h2>
-<p>An "ordre de réparation" is an order for the work to go ahead. A "devis" is only a quote, until you sign it. If you plan to bring the car home unrepaired, sign neither. Send this instead:</p>
+<p>An "ordre de réparation" is an order for the work to go ahead. A "devis" is only a quote, until you sign it. If you plan to bring the car home unrepaired, sign neither. Send this instead, or <a href="#garage-message">write your own message below</a>:</p>
 <div class="fr" lang="fr"><p><strong>Bonjour. Merci de ne faire aucune réparation sur mon véhicule. Il sera rapatrié au Royaume-Uni. Pouvez-vous m'envoyer la facture du remorquage et le tarif journalier de gardiennage ?</strong></p></div>
 <p class="small">In English: "Hello. Please don't do any repairs on my vehicle. It will be taken back to the UK. Can you send me the towing invoice and your daily storage rate?"</p>
+[[GARAGE]]
 <h2>Getting the car released</h2>
 <p>The garage will want its bill settled before the truck arrives, so pay by card over the phone or by bank transfer and ask for a receipt. Then tell the garage who is collecting, and leave the key with them. Send us the garage's name, address and opening hours, and we'll arrange a collection time with them.</p>
 <h2>If you've already gone home</h2>
@@ -129,13 +130,13 @@ guide(
         ("Can you collect from a garage without me being there?", "Yes. The garage needs to know we're coming, its bill needs to be paid, and the key needs to be with the car."),
         ("The garage is closed for August. What can I do?", "Ring and leave a message, then email. If the car is locked inside, nobody can move it until the garage reopens, so ask about closing dates as soon as the car arrives."),
     ],
-    blurb="Storage fees, quotes, what not to sign, and how to get the car released.")
+    blurb="Storage fees, what not to sign, and a tool that writes to the garage in French.")
 
 # ------------------------------------------------------------------ 3
 guide(
     "/repair-in-france-or-bring-car-home/", "Repair or bring home",
     "Repair Your Car in France or Bring It Home? How to Decide",
-    "Should you repair your car in France, bring it home to the UK or scrap it? A simple way to compare the real costs, with the French scrapping rules explained.",
+    "Repair your car in France, bring it home to the UK or scrap it? Use the free calculator to compare the real costs, and read the French scrapping rules.",
     "Repair it in France, bring it home, or scrap it?",
     f'''<p>Compare the full cost of each choice, not just the repair bill. Waiting in France costs money too.</p>
 <h2>The quick answer</h2>
@@ -152,8 +153,10 @@ guide(
 </table>
 <h2>Do this sum</h2>
 <p><strong>Repair in France</strong> = repair quote + storage + hotel nights + hire car + changed ferry or tunnel tickets + the trip back to collect it, if you go home first.</p>
-<p><strong>Bring it home</strong> = the garage's bill so far + transport to the UK + the repair at UK prices.</p>
+<p><strong>Bring it home</strong> = transport to the UK + the repair at UK prices.</p>
+<p>Leave out the tow you've already had and the garage's bill so far. You pay those either way.</p>
 <p>Then compare both with what the car would sell for in the UK once it's working. If both come out higher, think hard before spending anything.</p>
+[[CALC]]
 <h3>An example</h3>
 <p>Say a car worth £6,000 needs a clutch. The French quote is €1,400, with a nine-day wait for the part. Four people in a hotel for nine nights at €110 a night adds €990, and a hire car at €50 a day adds €450. The "€1,400 repair" now costs €2,840. These numbers are only to show the method, so put your own in.</p>
 <h2>Why parts can take longer for a UK car</h2>
@@ -175,7 +178,7 @@ guide(
         ("Can I sell my broken-down car in France?", "You can sell it to a French trader, but get a written receipt and tell DVLA you've sold it abroad. A French buyer can't simply drive it on your UK plates."),
         ("Do I pay UK tax on repairs done in France?", "You pay French VAT as part of the garage's bill. HMRC's relief for returning goods allows work done to keep the vehicle in working order, but not upgrades that raise its value."),
     ],
-    blurb="A simple sum to compare the three choices, plus the scrapping rules.")
+    blurb="A free calculator to compare the costs, plus the scrapping rules.")
 
 # ------------------------------------------------------------------ 4
 guide(
@@ -306,9 +309,10 @@ guide(
 guide(
     "/french-breakdown-phrases/", "French phrases and numbers",
     "French Breakdown Phrases and Emergency Numbers to Save",
-    "French breakdown phrases to show a tow driver or garage, with the English next to each, plus the emergency numbers that work in France. Save it offline.",
+    "French breakdown phrases to show or play out loud to a tow driver or garage, with the English next to each, plus the emergency numbers for France.",
     "French breakdown phrases and emergency numbers",
     '''<p>Show these on your phone, or read them out. Take a screenshot now, in case you lose signal.</p>
+<p id="hear-tip" hidden>Tap Play next to a phrase and your phone will say it in French.</p>
 <h2>Emergency numbers in France</h2>
 <table>
 <thead><tr><th>Number</th><th>What it's for</th></tr></thead>
@@ -374,7 +378,8 @@ guide(
 </ul>
 <h2>Rather have someone talk to them for you?</h2>
 <p>Call us from the garage. If we're bringing your car home, we'll deal with the garage directly.</p>
-[[CTA]]''',
+[[CTA]]
+[[TOOLS]]''',
     faqs=[
         ("What is the French motorway breakdown number?", "There isn't one national number. Use the orange phones beside the motorway, which connect you to that motorway's operator, or dial 112."),
         ("Do 112 operators speak English?", "112 works across Europe and operators can often help in English. Start with your road number, direction and nearest kilometre marker."),

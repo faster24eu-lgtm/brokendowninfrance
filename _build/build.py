@@ -112,7 +112,7 @@ def cta(big=True):
 
 
 # changes whenever the styles or script do, so phones never mix an old look with a new page
-ASSET_V = hashlib.md5(b"".join(open(os.path.join(HERE, "assets", f), "rb").read() for f in ("styles.css", "locate.js"))).hexdigest()[:8]
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(HERE, "assets", f), "rb").read() for f in ("styles.css", "locate.js", "tools.js"))).hexdigest()[:8]
 
 
 def motorway_panel():
@@ -349,8 +349,43 @@ RATE_LINE = f"{D_LIGHT} or {D_HEAVY} for a tow on a weekday in {TARIFF_YEAR}, de
 RATE_NIGHT = f"{N_LIGHT} instead of {D_LIGHT} for a lighter car, and {N_HEAVY} instead of {D_HEAVY} for a heavier one"
 
 
+TOOLS = f'<script src="/tools.js?v={ASSET_V}" defer></script>'
+
+
+def num(name, label, star=""):
+    req = ' required' if star else ''
+    return f'  <label>{label}{star} <input name="{name}" type="number" min="0" step="any" inputmode="decimal"{req}></label>\n'
+
+
+CALC = ('<h2 id="calculator">Work it out with your own numbers</h2>\n<form class="quote tool calc" novalidate>\n'
+        '  <p class="small">All in euros. Turn any UK prices into euros first.</p>\n'
+        '  <h3>If you repair it in France</h3>\n'
+        + num("repair", "Repair quote", " *") + num("days", "Days you'd wait there") + num("hotel", "Hotel per night")
+        + num("hire", "Hire car per day") + num("storage", "Garage storage per day") + num("travel", "New tickets, or the trip back for the car")
+        + '  <h3>If you bring it home</h3>\n'
+        + num("transport", "Price to transport it", " *") + num("ukrepair", "Repair at a UK garage", " *")
+        + num("worth", "What the car is worth when it works")
+        + '  <output aria-live="polite">Fill in the three boxes marked * to see the result.</output>\n'
+        '  <p class="small">This is a rough guide. Nothing you type leaves your phone. No transport price yet? <a href="/#quote">Ask us for one</a>.</p>\n</form>\n' + TOOLS)
+
+GARAGE_LINES = [
+    ("Don't do any repairs", "Merci de ne faire aucune réparation sans mon accord écrit.", "Please don't do any repairs without my written agreement.", True),
+    ("Tell me what's wrong", "Pouvez-vous m'expliquer la panne par écrit ?", "Can you explain the fault in writing?", False),
+    ("Send me a quote and a date", "Pouvez-vous m'envoyer un devis et me dire quand la voiture serait prête ?", "Can you send me a quote and tell me when the car would be ready?", False),
+    ("Tell me what I owe and the storage price", "Pouvez-vous m'indiquer le montant à payer à ce jour et le tarif journalier de gardiennage ?", "Can you tell me how much I owe so far and the daily storage price?", True),
+    ("Tell me your opening hours and holidays", "Quels sont vos horaires d'ouverture et vos dates de congés ?", "What are your opening hours and holiday closing dates?", False),
+    ("The car is being collected", "Le véhicule sera enlevé par un transporteur et ramené au Royaume-Uni. Merci de garder la clé avec la voiture.", "The vehicle will be collected by a transporter and taken back to the UK. Please keep the key with the car.", False),
+]
+GARAGE = ('<h2 id="garage-message">Write to the garage in French</h2>\n<p>Tick what you want to say. We\'ll write it in French, with the English underneath so you know what you\'re sending.</p>\n'
+          '<form class="quote tool garage">\n  <label>Number plate <input name="plate" autocomplete="off"></label>\n  <label>Your name <input name="name" autocomplete="name"></label>\n'
+          + "".join(f'  <label class="tick"><input type="checkbox" data-fr="{f}" data-en="{e}"{" checked" if on else ""}> {t}</label>\n' for t, f, e, on in GARAGE_LINES)
+          + '  <div class="g-out"><p class="g-fr" lang="fr"></p><p class="g-en"></p></div>\n'
+          '  <button type="button" class="btn g-copy">Copy the French</button>\n  <a class="btn g-mail" href="mailto:">Open it in an email</a>\n'
+          '  <p class="small g-say" role="status"></p>\n</form>\n' + TOOLS)
+
+
 def fill(text):
-    for k, v in {"[[CTA]]": cta(), "[[QUOTE]]": quote_form(), "[[INCLUDED]]": INCLUDED, "[[RATE_LINE]]": RATE_LINE, "[[D_LIGHT]]": D_LIGHT, "[[D_HEAVY]]": D_HEAVY, "[[RATE_NIGHT]]": RATE_NIGHT,
+    for k, v in {"[[CTA]]": cta(), "[[QUOTE]]": quote_form(), "[[CALC]]": CALC, "[[GARAGE]]": GARAGE, "[[TOOLS]]": TOOLS, "[[INCLUDED]]": INCLUDED, "[[RATE_LINE]]": RATE_LINE, "[[D_LIGHT]]": D_LIGHT, "[[D_HEAVY]]": D_HEAVY, "[[RATE_NIGHT]]": RATE_NIGHT,
                  "[[INSURER_WARNING]]": guides.INSURER_WARNING}.items():
         text = text.replace(k, v)
     assert "[[" not in text, text[text.index("[["):][:60]

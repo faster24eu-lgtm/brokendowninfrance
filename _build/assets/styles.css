@@ -312,3 +312,17 @@ th a{color:#fff}
   .compare{font-size:15px;line-height:1.4}.compare th,.compare td{padding:8px}
 }
 .situ.small{font-size:inherit;color:inherit}
+
+/* Calculator, garage message and phrase buttons */
+.tool h3{grid-column:1/-1;margin:4px 0 0}
+.tool output,.tool .g-out{grid-column:1/-1;display:block;background:#fff;border-left:5px solid var(--sos);border-radius:6px;padding:14px 16px;color:var(--ink)}
+.tool output span{display:flex;justify-content:space-between;gap:12px;font-size:19px}
+.tool output em{display:block;font-style:normal;font-weight:600;margin-top:8px}
+.tool output span+em{border-top:1px solid var(--line);padding-top:8px}
+.tool .tick{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.tool .tick input{width:24px;height:24px;margin:2px 0 0;flex:none;padding:0}
+.g-fr,.g-en{white-space:pre-line;margin:0}.g-fr{font-weight:600}.g-en{color:var(--muted);font-size:16px;margin-top:12px}
+.tool .btn{display:block;text-align:center;border:0;cursor:pointer;font-family:inherit}
+.tool .g-copy{background:var(--sign);color:#fff}
+.tool .g-mail{background:#fff;color:var(--sign);border:2px solid var(--sign)}
+.hear{display:block;margin-top:6px;padding:8px 14px;font:inherit;font-size:16px;font-weight:600;color:#fff;background:var(--sign);border:0;border-radius:6px;cursor:pointer}
