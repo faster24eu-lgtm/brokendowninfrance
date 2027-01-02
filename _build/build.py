@@ -407,7 +407,14 @@ def related(path):
         picks = nearby + pick("guide", 1)
     else:
         picks = pick("guide", 3)
-    return "<h2>Read next</h2><ul>" + "".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a>: {g["blurb"]}</li>' for g in picks) + "</ul>"
+    lead = ""
+    if me["kind"] in ("town", "road") and path != "/car-recovery-france-to-uk/":
+        # contextual link to the money page: Google had not read it (2 links on the whole site, 2 Jan 2027)
+        name = re.sub(r"\s*\(.*", "", me["crumb"]).split(":")[0]
+        name = ("the " + name) if re.match(r"(A\d|French|South)", name) else name
+        text = "What we need from you, what the price covers and how long it takes." if sum(map(ord, path)) % 2 else "Running or not, from the roadside, a garage or a hotel car park to your door."
+        lead = f'<li><a href="/car-recovery-france-to-uk/">Car recovery from {name} to the UK</a>: {text}</li>'
+    return "<h2>Read next</h2><ul>" + lead + "".join(f'<li><a href="{g["path"]}">{g["crumb"]}</a>: {g["blurb"]}</li>' for g in picks) + "</ul>"
 
 
 # Real neighbours, so the links help someone on that road.
