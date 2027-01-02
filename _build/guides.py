@@ -16,7 +16,7 @@ SRC = {
     "abroad": "https://www.gov.uk/taking-vehicles-out-of-uk/for-less-than-12-months",
     "pets": "https://www.gov.uk/bring-pet-to-great-britain",
     "fcdo": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
-    "mib": "https://www.mib.org.uk/driving-abroad",
+    "mib": "https://www.mib.org.uk/learn-about-insurance/driving-abroad/",
     "winter": "https://www.service-public.gouv.fr/particuliers/actualites/A14389",
     "rac_drive": "https://www.rac.co.uk/drive/travel/country/france",
 }
