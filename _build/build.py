@@ -495,7 +495,7 @@ def build():
 </section>
 <section>
 <h2>Call us, or wait for your insurer?</h2>
-<p>If you have European breakdown cover, your insurer may bring the car home. Here's how that compares.</p>
+<p>If you have European breakdown cover, your insurer may bring the car home. Here's how that compares, and <a href="/breakdown-cover-france/">what breakdown cover for France really pays for</a>.</p>
 <table class="compare">
 <thead><tr><th><span class="vh">Topic</span></th><th>Insurer repatriation</th><th>Faster Recovery</th></tr></thead>
 <tbody>
@@ -617,6 +617,8 @@ def build():
 {quote_form()}
 <h2>What do other people pay?</h2>
 <p>As a guide, the RAC put the average cost of bringing a vehicle back to the UK from Europe at {guides.src("rac_data", "£1,507 in 2025")}, and describes France as one of the cheaper countries. That's an average, not our price. A small car from Calais and a large motorhome from Nice are very different jobs.</p>
+<h2>Looking for breakdown cover instead?</h2>
+<p>This page is about paying once to bring a car home. Breakdown cover is insurance you buy before the trip, and we don't sell it. If you haven't left yet, read <a href="/breakdown-cover-france/">what car breakdown cover for France pays for</a> first. If you're already stuck without it, see <a href="/no-european-breakdown-cover/">what to do with no cover</a>.</p>
 <h2>What isn't in our price</h2>
 <ul>
   <li><strong>The first tow off a motorway.</strong> You pay the approved French company: {RATE_LINE}.</li>
@@ -880,7 +882,7 @@ def build():
 <h3>Over 3.5 tonnes?</h3>
 <p>The government's price doesn't cover heavier vehicles, such as big motorhomes. Ask for the price before they load it.</p>
 <h3>Check the bill</h3>
-<p>The prices must be on display in the truck, and you must get an invoice listing what was done. Keep it: your insurer may refund it if you have cover. If you think you've been overcharged, you can report it to the French consumer service through its SignalConso website.</p>
+<p>The prices must be on display in the truck, and you must get an invoice listing what was done. Keep it: your insurer may refund it if you have cover (<a href="/breakdown-cover-france/">what French breakdown cover includes</a>). If you think you've been overcharged, you can report it to the French consumer service through its SignalConso website.</p>
 <h2>4. Where your vehicle goes</h2>
 <p>If the car can't be fixed at the roadside, the approved company takes it to its own garage or to a place you choose within 5 km of the motorway exit. Ask for the garage name, the town and a phone number before the truck leaves.</p>
 <h2 id="note">Show this to the French tow driver or garage</h2>
