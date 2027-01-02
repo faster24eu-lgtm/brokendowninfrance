@@ -4,6 +4,7 @@
 Edit the CONFIG block, then run:  python3 build.py
 """
 import hashlib
+import re
 import json
 from urllib.parse import quote
 import os
@@ -13,6 +14,9 @@ from datetime import date
 import guides
 import places  # noqa: F401  adds town, road and problem pages to guides.GUIDES
 import services  # noqa: F401  adds the service pages
+import more_faqs
+
+more_faqs.add()
 
 # ---------------------------------------------------------------- CONFIG
 DOMAIN = "brokendowninfrance.co.uk"
@@ -185,6 +189,25 @@ def page(path, title, description, h1, body, crumb=None, extra_schema=None, inde
         PROBLEMS.append(f"{path}: title {len(title)} chars")
     if not 110 <= len(description) <= 158:
         PROBLEMS.append(f"{path}: description {len(description)} chars")
+
+    # long pages get a one-line menu that opens on tap
+    if path != "/":
+        heads = []
+
+        def head(m):
+            text = re.sub("<[^>]+>", "", m[2])
+            found = re.search(r'id="([^"]+)"', m[1])
+            hid = found[1] if found else re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
+            heads.append((hid, text))
+            return f'<h2 id="{hid}">{m[2]}</h2>' if not found else m[0]
+        # headings inside boxes keep their place but stay out of the menu
+        body = re.sub(r"<h2([^>]*)>(.*?)</h2>", head, body)
+        if len({h for h, _ in heads}) != len(heads):
+            PROBLEMS.append(f"{path}: two headings share an id")
+        if len(heads) >= 7 and path != "/guides/":
+            menu = "".join(f'<li><a href="#{h}">{t}</a></li>' for h, t in heads)
+            first = body.index(f'<h2 id="{heads[0][0]}"')
+            body = body[:first] + f'<details class="toc"><summary>What\'s on this page</summary><ul>{menu}</ul></details>\n' + body[first:]
 
     url = BASE + path
     updated = page_date(path, title + description + h1 + lead + body)
@@ -480,7 +503,7 @@ def build():
 </section>
 <section>
 <h2>More help for where you are now</h2>
-<div class="situ">
+<div class="situ small">
   <a href="/car-stuck-in-french-garage/"><strong>Car in a French garage</strong><span>Storage fees, quotes and getting it released</span></a>
   <a href="/accident-in-france-uk-car/"><strong>Had an accident</strong><span>The French form, and when not to sign it</span></a>
   <a href="/repair-in-france-or-bring-car-home/"><strong>Repair it or bring it home?</strong><span>A simple way to compare the costs</span></a>
@@ -503,7 +526,7 @@ def build():
 <section class="endcall">
 <p class="endcall-h">Stuck right now?</p>
 <p>Call or WhatsApp us. We answer day and night, in English.</p>
-{hero_cta}
+{cta()}
 </section>''',
         extra_schema=[home_faq_schema],
         lead=f'''<p class="kick">France to UK recovery, day and night</p>
@@ -925,28 +948,46 @@ def build():
     )
 
     # ================================================================ FAQ
-    faq_html, faq_schema = faq_block([
+    faq_groups = [
+    ('Getting your car home', [
         ("How long does it take to get my car back to the UK?", "Vehicles collected near the Channel are usually home within a day or two; from further south it takes longer. We confirm the timeline when you book."),
-        ("Do I need European breakdown cover?", "No. We work directly for you. If you do have cover, ring your insurer before you book us, because most only pay for help they arranged or approved."),
         ("How much does it cost?", "One fixed price covering collection in France, the Channel crossing, tolls, paperwork and delivery to your UK address. You get it before anything is booked."),
-        ("Can you bring us home too?", "Yes, we can arrange for the driver and passengers to come home with the vehicle. Tell us how many people when you call."),
         ("Which vehicles can you bring home?", "Cars, vans, motorbikes, motorhomes and caravans, including accident-damaged vehicles and cars that won't start."),
         ("My car is already in a French garage. Can you collect it?", "Yes. Tell us the garage name and town, and we collect it from there."),
-        ("I broke down on a French motorway. Who tows me first?", "Only the approved company for that stretch of motorway may tow you off, at a government-set price. Once you're safe, call us and we arrange everything after that."),
-        ("Will I have to pay customs duty or VAT on my own car?", "Normally not. A UK car that comes back within three years, without upgrades, can usually claim Returned Goods Relief from HMRC. Have your V5C ready."),
         ("Can you collect my car if I've already gone home?", "Yes. We need a photo of the V5C, the key left with the car, and the garage or campsite's details. Any garage bill has to be paid first."),
         ("What if my car has no MOT or tax?", "We can still bring it, because it travels on a truck. If it's untaxed you must declare it off the road (SORN) straight away. If it has no MOT, have it delivered to a garage or private land."),
         ("Can I leave my things in the car?", "Take out valuables, documents, medicines and anything you'd hate to lose. Tell us if there's a lot of luggage left, because of the weight and the customs check."),
         ("Is my car insured on the way home?", "Yes, insurance while we transport it is part of the price. Take photos before it's collected."),
         ("Do you cover Corsica?", "We cover mainland France. Call us if the car is on an island, and we'll tell you honestly whether we can help."),
+        ('My car has died but the caravan is fine. What happens to it?', 'We can bring both. Tell us the size and weight of each, as they may need different trucks. <a href="/motorhome-caravan-recovery-france/">More about motorhomes and caravans</a>.'),
+    ]),
+    ('Getting yourself home', [
+        ("Can you bring us home too?", "Yes, we can arrange for the driver and passengers to come home with the vehicle. Tell us how many people when you call."),
+        ('Can our dog come home with us?', 'Tell us when you call, so we can plan for it. Every dog needs a microchip, a rabies jab and the right paperwork, and a vet must give a tapeworm treatment between 24 hours and 5 days before you reach Great Britain. <a href="https://www.gov.uk/bring-pet-to-great-britain" rel="nofollow">Check the GOV.UK rules</a> before you book a crossing.'),
+        ('Can I drive a French hire car back to the UK?', "Often not, and when it's allowed there's usually a high fee for leaving it there. It can be easier to hire a car as far as the port, cross as a foot passenger, and hire another one on the other side. Check that your ferry takes foot passengers first."),
+        ("We're going to miss our ferry or train. What should we do?", 'Contact the company before the departure time, not after. Most are more flexible if you ring early. Ask what it costs to move the booking, and whether you can travel as foot passengers.'),
+    ]),
+    ('French garages', [
+        ('Will anything be open in August?', "Some will, but a lot of garages close for two or three weeks in August, and the others get booked up. Ask when they could actually start work, not just when they could look at it. That's often when bringing the car home is quicker."),
+        ('Are French garages open on Sundays?', 'Hardly any, and many are shut on Mondays too. Most close for lunch as well. The approved motorway tow companies work every day, but the garage they take you to may not start on your car until it reopens.'),
+        ('The garage says a part will take weeks. Do I have to wait?', 'No. Pay for the work done so far, ask for an invoice, and the car can leave. Ask them to put any removed parts back in the car, or at least inside it. <a href="/repair-in-france-or-bring-car-home/">How to compare the costs</a>.'),
+        ('My insurer says the car is a write-off. Can I still bring it home?', 'Often, yes. "Write-off" usually means they won\'t pay to repair it, not that it must be scrapped. Ask if you can keep the car, and how much they\'d take off the payout. Don\'t hand over the V5C or sign anything until you\'ve decided.'),
+    ]),
+    ('Insurance, motorways and rules', [
+        ("Do I need European breakdown cover?", "No. We work directly for you. If you do have cover, ring your insurer before you book us, because most only pay for help they arranged or approved."),
+        ("I broke down on a French motorway. Who tows me first?", "Only the approved company for that stretch of motorway may tow you off, at a government-set price. Once you're safe, call us and we arrange everything after that."),
+        ("Will I have to pay customs duty or VAT on my own car?", "Normally not. A UK car that comes back within three years, without upgrades, can usually claim Returned Goods Relief from HMRC. Have your V5C ready."),
         ("Do you answer at night and at weekends?", "Yes. Our English-speaking team answers 24 hours a day, 7 days a week."),
-    ])
+    ]),
+    ]
+    faq_html = "".join(f"<h2>{t}</h2>{faq_block(qs)[0]}" for t, qs in faq_groups)
+    faq_schema = faq_block([q for _, qs in faq_groups for q in qs])[1]
     page(
         "/faq/",
         "France to UK Car Recovery: Questions Answered",
         "Answers about bringing a broken-down car home from France: cost, timing, insurance, passengers, motorhomes and French motorway breakdowns.",
         "France to UK recovery: questions answered",
-        '<h2>Before you call</h2>' + faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, the <a href="/price-guide/">price guide</a> and <a href="/guides/">all our guides</a>.</p>' + cta(),
+        faq_html + '<p>More help: <a href="/broken-down-french-motorway/">what to do on a French motorway</a>, <a href="/no-european-breakdown-cover/">no European cover</a>, <a href="/motorhome-caravan-recovery-france/">motorhomes and caravans</a>, the <a href="/price-guide/">price guide</a> and <a href="/guides/">all our guides</a>.</p>' + cta(),
         crumb="FAQ", extra_schema=[faq_schema],
     )
 

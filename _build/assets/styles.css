@@ -292,3 +292,23 @@ footer{background:var(--night)}
 @media(max-width:759px){.sticky .btn.wa{flex:1.25}.mw .btn{font-size:16px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 th a{color:#fff}
+
+/* One-line page menu */
+.toc{border:1px solid var(--line);border-radius:8px;padding:0 16px;margin:18px 0;max-width:76ch}
+.toc summary{cursor:pointer;font-weight:600;padding:12px 0}
+.toc ul{margin:0 0 12px;padding-left:20px;columns:2 240px}
+.toc li{padding:4px 0;break-inside:avoid}
+.content h2[id]{scroll-margin-top:130px}
+/* Homepage on phones: same content, far less scrolling */
+@media(max-width:759px){
+  .trust{display:none}
+  .content>section:first-child h2,.trust+section h2{margin-top:26px}
+  .areas{grid-template-columns:1fr 1fr;gap:10px}
+  .area{padding:0 12px 8px}.area h3{font-size:20px;margin:12px 0 2px}.area a{padding:6px 0;font-size:16px}
+  .roads{grid-template-columns:1fr 1fr;gap:10px}
+  .road{flex-wrap:wrap;gap:4px 6px;padding:10px 12px;font-size:16px}
+  .situ.small{grid-template-columns:1fr 1fr;gap:10px;font-size:16px;color:var(--ink)}
+  .situ.small a{padding:12px}.situ.small strong{font-size:20px;margin:0}.situ.small span{display:none}
+  .compare{font-size:15px;line-height:1.4}.compare th,.compare td{padding:8px}
+}
+.situ.small{font-size:inherit;color:inherit}
